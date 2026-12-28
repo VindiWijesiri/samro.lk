@@ -1,5 +1,5 @@
 <?php
-$pageTitle = "Shipping & Delivery Policy - ARIGATO.LK";
+$pageTitle = "Shipping & Delivery Policy - SAMRO.LK";
 require_once __DIR__ . '/partials/header.php';
 ?>
 
@@ -58,7 +58,7 @@ require_once __DIR__ . '/partials/header.php';
                 <ul>
                     <li>Order verification and account confirmation</li>
                     <li>Stock confirmation</li>
-                    <li>Secure packing and labelling of mobiles, accessories, and tech products</li>
+                    <li>Secure packing and labelling of electrical, agricultural, construction, irrigation, water, and machinery supplies</li>
                     <li>Handover to Sri Lanka Post or applicable courier partner</li>
                 </ul>
 
@@ -154,7 +154,7 @@ require_once __DIR__ . '/partials/header.php';
                 <p>We will work with you and SL Post to resolve failed deliveries where possible.</p>
 
                 <h2>13. Damaged or Lost Parcels</h2>
-                <p>Mobiles, accessories, and tech products require careful handling. If your parcel is:</p>
+                <p>Electrical, irrigation, construction, and machinery products require careful handling. If your parcel is:</p>
                 <ul>
                     <li>Damaged during transit</li>
                     <li>Lost in the postal system</li>
@@ -178,7 +178,7 @@ require_once __DIR__ . '/partials/header.php';
                     <li>Refunds for refused orders may be subject to deduction of return and handling costs</li>
                 </ul>
 
-                <h2>15. Packaging of Mobiles &amp; Tech Products</h2>
+                <h2>15. Packaging of Industrial &amp; Construction Products</h2>
                 <p>All orders are packed with care to protect devices, accessories, cables, and fragile electronic items during transit. We use appropriate padding and secure packaging to help your products arrive safely.</p>
                 <ul>
                     <li>Items are checked before packing</li>

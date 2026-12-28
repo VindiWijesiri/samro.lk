@@ -1,5 +1,5 @@
 <?php
-$pageTitle = "ARIGATO.LK - Mobile & Tech Store";
+$pageTitle = "SAMRO.LK - Electrical, Agriculture, Construction & Machinery Supplies";
 require_once __DIR__ . '/../config/app.php';
 require_once __DIR__ . '/../dal/ProductDAL.php';
 require_once __DIR__ . '/../dal/CategoryDAL.php';
@@ -30,7 +30,7 @@ $pagePreloadImages = [];
 if (!empty($banners[0]['image'])) {
     $pagePreloadImages[] = asset_image_url(ltrim($banners[0]['image'], '/'));
 } else {
-    $pagePreloadImages[] = asset_image_url('assets/images/pic02.png');
+    $pagePreloadImages[] = asset_image_url('assets/images/samro-hero.jpg');
 }
 
 require_once __DIR__ . '/partials/header.php';
@@ -41,24 +41,25 @@ try {
 } catch (Exception $e) {}
 
 $categoryIconBarConfig = [
-    ['name' => 'Mobiles', 'short' => 'Mobiles', 'icon' => 'fa-mobile-alt', 'keywords' => ['mobile', 'mobiles', 'phone', 'phones', 'smartphone', 'smartphones']],
-    ['name' => 'Tablets', 'short' => 'Tablets', 'icon' => 'fa-tablet-alt', 'keywords' => ['tablet', 'tablets', 'ipad']],
-    ['name' => 'Audio', 'short' => 'Audio', 'icon' => 'fa-headphones', 'keywords' => ['audio', 'headphone', 'headphones', 'earphone', 'earphones', 'speaker', 'speakers']],
-    ['name' => 'Accessories', 'short' => 'Accessories', 'icon' => 'fa-plug', 'keywords' => ['accessory', 'accessories', 'case', 'cover', 'cable', 'charger', 'adapter']],
-    ['name' => 'Wearables', 'short' => 'Wearables', 'icon' => 'fa-clock', 'keywords' => ['wearable', 'wearables', 'watch', 'smartwatch', 'band', 'fitness']],
-    ['name' => 'Best Sellers', 'short' => 'Best Sellers', 'icon' => 'fa-star', 'keywords' => ['best-seller', 'best-sellers', 'featured', 'new-arrival']],
+    ['name' => 'Electrical Items', 'short' => 'Electrical', 'icon' => 'fa-bolt', 'keywords' => ['electrical', 'electric', 'wire', 'cable', 'switch', 'lighting', 'led', 'breaker']],
+    ['name' => 'Agriculture', 'short' => 'Agriculture', 'icon' => 'fa-seedling', 'keywords' => ['agriculture', 'agri', 'farm', 'seed', 'fertilizer', 'sprayer', 'greenhouse']],
+    ['name' => 'Irrigation Systems', 'short' => 'Irrigation', 'icon' => 'fa-tint', 'keywords' => ['irrigation', 'drip', 'sprinkler', 'nozzle', 'valve']],
+    ['name' => 'Water Supply', 'short' => 'Water', 'icon' => 'fa-faucet', 'keywords' => ['water', 'pump', 'pipe', 'hdpe', 'pvc', 'tank']],
+    ['name' => 'Building & House', 'short' => 'Building', 'icon' => 'fa-building', 'keywords' => ['building', 'house', 'construction', 'plumbing', 'cement', 'hardware', 'paint', 'roofing']],
+    ['name' => 'Machinery Supplies', 'short' => 'Machinery', 'icon' => 'fa-cogs', 'keywords' => ['machinery', 'machine', 'bearing', 'belt', 'hydraulic', 'lubricant', 'spare', 'industrial', 'safety']],
 ];
 
 if (!function_exists('resolve_category_icon')) {
     function resolve_category_icon(string $name, string $slug, array $rules): string
     {
         $extraRules = [
-            ['icon' => 'fa-mobile-alt', 'keywords' => ['smartphone', 'mobile', 'phone']],
-            ['icon' => 'fa-tablet-alt', 'keywords' => ['tablet', 'ipad']],
-            ['icon' => 'fa-headphones', 'keywords' => ['accessories', 'audio', 'speaker', 'headphone']],
-            ['icon' => 'fa-plug', 'keywords' => ['charger', 'cable', 'power', 'adapter']],
-            ['icon' => 'fa-clock', 'keywords' => ['watch', 'wearable', 'smartwatch', 'band']],
-            ['icon' => 'fa-tv', 'keywords' => ['tv', 'entertainment', 'television']],
+            ['icon' => 'fa-bolt', 'keywords' => ['electric', 'power', 'solar', 'panel', 'lighting']],
+            ['icon' => 'fa-seedling', 'keywords' => ['agri', 'farm', 'crop', 'garden']],
+            ['icon' => 'fa-tint', 'keywords' => ['irrigation', 'drip', 'sprinkler']],
+            ['icon' => 'fa-faucet', 'keywords' => ['water', 'pump', 'pipe', 'plumbing']],
+            ['icon' => 'fa-building', 'keywords' => ['building', 'house', 'construction', 'roof']],
+            ['icon' => 'fa-road', 'keywords' => ['road', 'highway', 'asphalt']],
+            ['icon' => 'fa-cogs', 'keywords' => ['machine', 'machinery', 'tool', 'spare', 'industrial']],
         ];
         $allRules = array_merge($rules, $extraRules);
         $catSlug = strtolower($slug);
@@ -71,7 +72,7 @@ if (!function_exists('resolve_category_icon')) {
                 }
             }
         }
-        return 'fa-spa';
+        return 'fa-tools';
     }
 }
 
@@ -95,11 +96,11 @@ try {
 ?>
 
 <style>
-/* ===== HOME PAGE - ARIGATO.LK BLUE + GOLD THEME ===== */
-:root { --blue-dark: #C48A0A; --blue-primary: #C48A0A; --blue-mid: #B8860B; --blue-light: #FFEEC2; --blue-accent: #E5A91A; --light-bg: #FFF8E6; --white: #ffffff; --text-dark: #1a1a2e; --text-gray: #666; --gold: #D4AF37; }
+/* ===== HOME PAGE - SAMRO.LK INDUSTRIAL GREEN + AMBER/GOLD THEME ===== */
+:root { --blue-dark: #144A18; --blue-primary: #1B5E20; --blue-mid: #2E7D32; --blue-light: #E8F3EA; --blue-accent: #E0A810; --light-bg: #F4F8F4; --white: #ffffff; --text-dark: #1a241b; --text-gray: #556156; --gold: #E0A810; }
 
 /* Banner Section */
-.home-banner { position: relative; overflow: visible; background: linear-gradient(135deg, #FFF8E6 0%, #FFF3D6 50%, #FFE8A8 100%); width: 100%; padding-bottom: clamp(90px, 11vw, 120px); }
+.home-banner { position: relative; overflow: visible; background: #ffffff; width: 100%; padding-bottom: clamp(90px, 11vw, 120px); }
 .banner-viewport { width: 100%; overflow: hidden; position: relative; }
 .banner-slider { display: flex; align-items: flex-start; width: 100%; transition: transform 0.5s ease; will-change: transform; }
 .banner-slide { flex: 0 0 100%; flex-shrink: 0; position: relative; width: 100%; display: block; line-height: 0; }
@@ -130,7 +131,7 @@ try {
 .category-icon-bar {
     background: #fff;
     border-radius: clamp(16px, 2vw, 22px);
-    box-shadow: 0 10px 36px rgba(250, 188, 39, 0.1), 0 2px 10px rgba(0, 0, 0, 0.04);
+    box-shadow: 0 10px 36px rgba(27, 94, 32, 0.1), 0 2px 10px rgba(0, 0, 0, 0.04);
     display: flex;
     flex-direction: row;
     flex-wrap: nowrap;
@@ -161,10 +162,10 @@ try {
     transform: translateY(-2px);
 }
 .category-icon-item:hover .category-icon-circle i {
-    color: #E5A91A;
+    color: #E0A810;
 }
 .category-icon-item:hover .category-icon-label {
-    color: #E0A810;
+    color: #1B5E20;
 }
 .category-icon-circle {
     display: flex;
@@ -175,7 +176,7 @@ try {
 }
 .category-icon-circle i {
     font-size: clamp(22px, 2.4vw, 30px);
-    color: #E0A810;
+    color: #1B5E20;
     line-height: 1;
     transition: color 0.25s;
 }
@@ -275,7 +276,7 @@ try {
 }
 
 /* Brands Strip */
-.brands-strip { padding: 50px 0 30px; background: #FFF8E6; }
+.brands-strip { padding: 50px 0 30px; background: #F4F8F4; }
 .brands-card { background: #fff; border: 1px solid #eee; border-radius: 14px; padding: 24px 30px; box-shadow: 0 2px 12px rgba(0,0,0,0.03); }
 .brands-strip-title { font-size: 14px; font-weight: 700; color: var(--text-dark); margin-bottom: 20px; display: flex; align-items: center; justify-content: space-between; }
 .brands-strip-title a { font-size: 12px; color: var(--blue-primary); text-decoration: none; font-weight: 600; display: flex; align-items: center; gap: 4px; }
@@ -283,7 +284,7 @@ try {
 .brands-all-img { width: 100%; max-width: 100%; height: auto; object-fit: contain; }
 
 /* Categories Strip */
-.home-categories { padding: 40px 0; background: #FFF8E6; }
+.home-categories { padding: 40px 0; background: #F4F8F4; }
 .home-section-title { font-size: 1.2rem; font-weight: 700; color: var(--text-dark); margin-bottom: 24px; display: flex; align-items: center; justify-content: space-between; }
 .home-section-title .section-title-label { display: flex; align-items: center; gap: 12px; }
 .home-section-icon {
@@ -295,10 +296,10 @@ try {
     justify-content: center;
     font-size: 17px;
     flex-shrink: 0;
-    box-shadow: 0 4px 14px rgba(250, 188, 39, 0.12);
+    box-shadow: 0 4px 14px rgba(27, 94, 32, 0.12);
 }
 .home-section-icon.collections {
-    background: linear-gradient(135deg, #FFF3D6 0%, #F5E6B8 100%);
+    background: linear-gradient(135deg, #E8F3EA 0%, #D4E6D6 100%);
     color: #E0A810;
 }
 .home-section-icon.popular {
@@ -322,13 +323,13 @@ try {
     display: flex;
     align-items: center;
     justify-content: center;
-    background: linear-gradient(145deg, #FFF3D6 0%, #FFF8E6 55%, #fff 100%);
+    background: linear-gradient(145deg, #E8F3EA 0%, #F4F8F4 55%, #fff 100%);
 }
 .category-card-icon i {
     font-size: clamp(44px, 8vw, 58px);
     color: #E0A810;
     opacity: 0.9;
-    filter: drop-shadow(0 6px 16px rgba(250, 188, 39, 0.15));
+    filter: drop-shadow(0 6px 16px rgba(27, 94, 32, 0.15));
 }
 .category-card-bottom { position: absolute; bottom: 0; left: 0; right: 0; padding: 20px; background: linear-gradient(transparent, rgba(0,0,0,0.7)); z-index: 2; }
 .category-card-info { }
@@ -343,7 +344,7 @@ try {
 .home-products { padding: 45px 0; background: #fff; }
 
 /* Mega Deals */
-.home-mega-deals { padding: 45px 0; background: linear-gradient(135deg, #FFF8E6 0%, #fff 50%, #FFF3D6 100%); }
+.home-mega-deals { padding: 45px 0; background: linear-gradient(135deg, #F4F8F4 0%, #fff 50%, #E8F3EA 100%); }
 .mega-deals-header { display: flex; align-items: center; justify-content: space-between; margin-bottom: 24px; }
 .mega-deals-header .mega-title { display: flex; align-items: center; gap: 10px; }
 .mega-deals-header .mega-title h2 { font-size: 1.2rem; font-weight: 700; color: #1a1a2e; }
@@ -370,7 +371,7 @@ try {
 @media (max-width: 768px) { .mega-deals-grid { grid-template-columns: repeat(2, 1fr); gap: 12px; } .mega-deal-img-wrap img { height: 120px; } }
 .products-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 18px; }
 
-/* ===== Skincare split promo ===== */
+/* ===== Supplies split promo ===== */
 .skincare-split {
     padding: clamp(40px, 6vw, 64px) 0;
     background: #fff;
@@ -498,11 +499,11 @@ try {
 }
 .skincare-split-btn--fill {
     background: #fff;
-    color: #D4A017;
+    color: #1B5E20;
 }
 .skincare-split-btn--fill:hover {
     transform: translateY(-2px);
-    color: #C48A0A;
+    color: #1B5E20;
     box-shadow: 0 8px 24px rgba(0, 0, 0, 0.15);
 }
 .skincare-split-btn--line {
@@ -619,7 +620,7 @@ try {
     height: 520px;
     top: -180px;
     right: -120px;
-    background: radial-gradient(circle, rgba(250, 188, 39, 0.07) 0%, transparent 68%);
+    background: radial-gradient(circle, rgba(27, 94, 32, 0.07) 0%, transparent 68%);
     pointer-events: none;
 }
 .home-about-shell {
@@ -640,7 +641,7 @@ try {
     border-radius: 18px;
     padding: clamp(20px, 3vw, 26px);
     box-shadow: 0 16px 40px rgba(0, 41, 104, 0.08);
-    border: 1px solid rgba(250, 188, 39, 0.08);
+    border: 1px solid rgba(27, 94, 32, 0.08);
     width: 100%;
     display: flex;
     flex-direction: column;
@@ -705,8 +706,8 @@ try {
     gap: 10px;
     padding: 10px 12px;
     border-radius: 12px;
-    background: linear-gradient(135deg, #F8FAFF 0%, #FFE8A8 100%);
-    border: 1px solid #FFF3D6;
+    background: linear-gradient(135deg, #F8FAFF 0%, #D8EAD9 100%);
+    border: 1px solid #E8F3EA;
     min-width: 0;
 }
 .home-about-fact i {
@@ -720,7 +721,7 @@ try {
     justify-content: center;
     font-size: 13px;
     flex-shrink: 0;
-    box-shadow: 0 4px 12px rgba(250, 188, 39, 0.18);
+    box-shadow: 0 4px 12px rgba(27, 94, 32, 0.18);
 }
 .home-about-fact div {
     min-width: 0;
@@ -760,20 +761,20 @@ try {
 .home-about-cta .btn-main {
     background: #E0A810;
     color: #fff;
-    box-shadow: 0 10px 24px rgba(250, 188, 39, 0.28);
+    box-shadow: 0 10px 24px rgba(27, 94, 32, 0.28);
 }
 .home-about-cta .btn-main:hover {
     transform: translateY(-2px);
-    box-shadow: 0 14px 30px rgba(250, 188, 39, 0.34);
+    box-shadow: 0 14px 30px rgba(27, 94, 32, 0.34);
     color: #fff;
 }
 .home-about-cta .btn-ghost {
     background: transparent;
     color: #E0A810;
-    border: 1.5px solid #F5E6B8;
+    border: 1.5px solid #D4E6D6;
 }
 .home-about-cta .btn-ghost:hover {
-    background: #FFE8A8;
+    background: #D8EAD9;
 }
 .home-about-photo {
     position: relative;
@@ -787,13 +788,13 @@ try {
     height: 100%;
     min-height: 0;
     object-fit: cover;
-    object-position: center top;
+    object-position: center center;
     display: block;
 }
 .home-about-photo-overlay {
     position: absolute;
     inset: 0;
-    background: rgba(138, 101, 8, 0.72);
+    background: linear-gradient(to top, rgba(0, 28, 56, 0.84) 0%, rgba(0, 28, 56, 0.22) 26%, transparent 52%);
     pointer-events: none;
 }
 .home-about-photo-meta {
@@ -827,9 +828,9 @@ try {
     margin-top: 18px;
     background: #fff;
     border-radius: 16px;
-    border: 1px solid #FFF3D6;
+    border: 1px solid #E8F3EA;
     overflow: hidden;
-    box-shadow: 0 12px 32px rgba(196, 138, 10, 0.06);
+    box-shadow: 0 12px 32px rgba(27, 94, 32, 0.06);
 }
 .home-about-strip-item {
     display: flex;
@@ -1006,42 +1007,49 @@ try {
     </div>
     <?php else: ?>
     <div class="lumak-hero-fallback">
+        <div class="samro-hero-bg" aria-hidden="true">
+            <?php echo render_asset_image('assets/images/samro-hero.jpg', [
+                'alt' => '',
+                'fetchpriority' => 'high',
+                'loading' => 'eager',
+                'decoding' => 'sync',
+            ]); ?>
+        </div>
+        <div class="samro-hero-overlay" aria-hidden="true"></div>
         <div class="container lumak-hero-grid">
             <div class="lumak-hero-text">
-                <span class="lumak-hero-badge"><i class="fas fa-shopping-bag"></i> <?php echo STORE_TAGLINE; ?></span>
-                <h1>Welcome to <span class="lumak-gradient">ARIGATO.LK</span></h1>
-                <p>Mobile and tech products at great prices. Shop online with confidence from <?php echo STORE_OWNER; ?>.</p>
+                <span class="lumak-hero-badge"><i class="fas fa-tools"></i> Electrical &bull; Agriculture &bull; Construction &bull; Machinery</span>
+                <h1>Build, Power &amp; Grow with <span class="lumak-gradient">SAMRO.LK</span></h1>
+                <p>Quality electrical items, agriculture equipment, irrigation &amp; water supply, building &amp; house construction materials, machinery supplies, and road construction services across Sri Lanka.</p>
                 <div class="lumak-hero-btns">
-                    <a href="<?php echo BASE_URL; ?>shop.php" class="lumak-btn-primary">Shop Now <i class="fas fa-arrow-right"></i></a>
-                    <a href="<?php echo BASE_URL; ?>warranty.php" class="lumak-btn-outline"><i class="fas fa-shield-alt"></i> Check Warranty</a>
+                    <a href="<?php echo BASE_URL; ?>shop.php" class="lumak-btn-primary">Shop Supplies <i class="fas fa-arrow-right"></i></a>
+                    <a href="<?php echo BASE_URL; ?>contact.php?topic=road-construction" class="lumak-btn-outline"><i class="fas fa-road"></i> Road Construction Quote</a>
                 </div>
-            </div>
-            <div class="lumak-hero-image">
-                <?php echo render_asset_image('assets/images/pic02.png', [
-                    'alt' => 'ARIGATO.LK Online Shopping',
-                    'fetchpriority' => 'high',
-                    'loading' => 'eager',
-                    'decoding' => 'sync',
-                    'onerror' => "this.src='" . asset_image_url('assets/images/logo.png') . "'",
-                ]); ?>
             </div>
         </div>
     </div>
     <style>
-    .lumak-hero-fallback { padding: 50px 0 110px; min-height: 380px; background: linear-gradient(135deg, #FFF8E6 0%, #FFF3D6 60%, #FFE8A8 100%); position: relative; overflow: hidden; }
-    .lumak-hero-fallback::before { content: ''; position: absolute; inset: 0; background: radial-gradient(circle at 20% 30%, rgba(0,82,212,0.08) 0%, transparent 50%), radial-gradient(circle at 80% 70%, rgba(61,127,232,0.1) 0%, transparent 40%); pointer-events: none; }
-    .lumak-hero-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 40px; align-items: center; position: relative; z-index: 1; }
-    .lumak-hero-badge { display: inline-flex; align-items: center; gap: 6px; background: rgba(0,82,212,0.1); color: #E0A810; font-size: 12px; font-weight: 600; padding: 6px 14px; border-radius: 20px; margin-bottom: 16px; }
-    .lumak-hero-text h1 { font-size: 2.2rem; font-weight: 800; color: #1a1a2e; line-height: 1.2; margin-bottom: 14px; }
-    .lumak-gradient { color: #C48A0A; }
-    .lumak-hero-text p { font-size: 15px; color: #555; margin-bottom: 24px; line-height: 1.7; }
+    .lumak-hero-fallback { padding: clamp(56px, 7vw, 92px) 0 clamp(128px, 13vw, 168px); min-height: clamp(380px, 40vw, 520px); background: #0E3511; position: relative; overflow: hidden; display: flex; align-items: center; }
+    .samro-hero-bg { position: absolute; inset: 0; z-index: 0; }
+    .samro-hero-bg img { width: 100%; height: 100%; object-fit: cover; object-position: right center; display: block; }
+    .samro-hero-overlay { position: absolute; inset: 0; z-index: 1; background: linear-gradient(90deg, rgba(14,53,17,0.92) 0%, rgba(20,74,24,0.82) 45%, rgba(20,74,24,0.28) 78%, rgba(14,53,17,0.18) 100%); pointer-events: none; }
+    .lumak-hero-grid { display: grid; grid-template-columns: minmax(0, 620px) 1fr; gap: 32px; align-items: center; position: relative; z-index: 2; width: 100%; }
+    .lumak-hero-badge { display: inline-flex; align-items: center; gap: 8px; background: rgba(240,180,41,0.18); border: 1px solid rgba(240,180,41,0.45); color: #F7D469; font-size: 11px; font-weight: 700; letter-spacing: 0.04em; text-transform: uppercase; padding: 7px 14px; border-radius: 999px; margin-bottom: 18px; }
+    .lumak-hero-text h1 { font-size: clamp(1.85rem, 3.8vw, 2.75rem); font-weight: 800; color: #fff; line-height: 1.18; margin-bottom: 14px; }
+    .lumak-gradient { color: #F0B429; }
+    .lumak-hero-text p { font-size: clamp(14px, 1.3vw, 16px); color: rgba(255,255,255,0.88); margin-bottom: 26px; line-height: 1.7; max-width: 560px; }
     .lumak-hero-btns { display: flex; gap: 12px; flex-wrap: wrap; }
-    .lumak-btn-primary { display: inline-flex; align-items: center; gap: 8px; padding: 13px 28px; background: #E0A810; color: #1a1a1a; border-radius: 10px; font-size: 14px; font-weight: 600; text-decoration: none; transition: all 0.3s; }
-    .lumak-btn-primary:hover { transform: translateY(-2px); background: #D49A0A; box-shadow: 0 8px 24px rgba(196,138,10,0.35); }
-    .lumak-btn-outline { display: inline-flex; align-items: center; gap: 8px; padding: 13px 28px; background: #fff; color: #E0A810; border: 2px solid #E0A810; border-radius: 10px; font-size: 14px; font-weight: 600; text-decoration: none; transition: all 0.3s; }
-    .lumak-btn-outline:hover { background: #FFE8A8; }
-    .lumak-hero-image img { width: 100%; max-height: 360px; object-fit: contain; filter: drop-shadow(0 20px 40px rgba(0,82,212,0.2)); }
-    @media (max-width: 768px) { .lumak-hero-grid { grid-template-columns: 1fr; text-align: center; } .lumak-hero-btns { justify-content: center; } .lumak-hero-text h1 { font-size: 1.6rem; } }
+    .lumak-btn-primary { display: inline-flex; align-items: center; gap: 8px; padding: 13px 26px; background: #C98A00; color: #ffffff; border-radius: 10px; font-size: 14px; font-weight: 700; text-decoration: none; transition: all 0.25s; }
+    .lumak-btn-primary:hover { transform: translateY(-2px); background: #2E7D32; color: #ffffff; box-shadow: 0 8px 24px rgba(27,94,32,0.35); }
+    .lumak-btn-outline { display: inline-flex; align-items: center; gap: 8px; padding: 13px 24px; background: rgba(255,255,255,0.1); color: #fff; border: 2px solid rgba(255,255,255,0.65); border-radius: 10px; font-size: 14px; font-weight: 600; text-decoration: none; transition: all 0.25s; backdrop-filter: blur(4px); }
+    .lumak-btn-outline:hover { background: rgba(255,255,255,0.2); border-color: #fff; }
+    @media (max-width: 768px) {
+        .lumak-hero-fallback { padding: 48px 0 120px; }
+        .samro-hero-overlay { background: linear-gradient(180deg, rgba(14,53,17,0.88) 0%, rgba(14,53,17,0.78) 65%, rgba(14,53,17,0.6) 100%); }
+        .lumak-hero-grid { grid-template-columns: 1fr; text-align: center; }
+        .lumak-hero-btns { justify-content: center; }
+        .lumak-hero-text p { margin-inline: auto; }
+    }
     </style>
     <?php endif; ?>
 </section>
@@ -1184,38 +1192,38 @@ foreach ($categoryIconBarConfig as $cfg) {
                 </a>
                 <?php endforeach; ?>
             <?php else: ?>
-                <a href="<?php echo BASE_URL; ?>shop.php" class="category-card">
-                    <div class="category-card-icon"><i class="fas fa-mobile-alt"></i></div>
+                <a href="<?php echo BASE_URL; ?>shop.php?category=electrical-items" class="category-card">
+                    <div class="category-card-icon"><i class="fas fa-bolt"></i></div>
                     <div class="category-card-bottom">
                         <div class="category-card-info">
-                            <span class="category-card-name">Mobiles</span>
+                            <span class="category-card-name">Electrical Items</span>
                             <span class="category-card-link">Shop Now <i class="fas fa-arrow-right"></i></span>
                         </div>
                     </div>
                 </a>
-                <a href="<?php echo BASE_URL; ?>shop.php" class="category-card">
-                    <div class="category-card-icon"><i class="fas fa-tablet-alt"></i></div>
+                <a href="<?php echo BASE_URL; ?>shop.php?category=agriculture" class="category-card">
+                    <div class="category-card-icon"><i class="fas fa-seedling"></i></div>
                     <div class="category-card-bottom">
                         <div class="category-card-info">
-                            <span class="category-card-name">Tablets</span>
+                            <span class="category-card-name">Agriculture</span>
                             <span class="category-card-link">Shop Now <i class="fas fa-arrow-right"></i></span>
                         </div>
                     </div>
                 </a>
-                <a href="<?php echo BASE_URL; ?>shop.php" class="category-card">
-                    <div class="category-card-icon"><i class="fas fa-headphones"></i></div>
+                <a href="<?php echo BASE_URL; ?>shop.php?category=irrigation-systems" class="category-card">
+                    <div class="category-card-icon"><i class="fas fa-tint"></i></div>
                     <div class="category-card-bottom">
                         <div class="category-card-info">
-                            <span class="category-card-name">Audio</span>
+                            <span class="category-card-name">Irrigation &amp; Water</span>
                             <span class="category-card-link">Shop Now <i class="fas fa-arrow-right"></i></span>
                         </div>
                     </div>
                 </a>
-                <a href="<?php echo BASE_URL; ?>shop.php" class="category-card">
-                    <div class="category-card-icon"><i class="fas fa-plug"></i></div>
+                <a href="<?php echo BASE_URL; ?>shop.php?category=machinery-supplies" class="category-card">
+                    <div class="category-card-icon"><i class="fas fa-cogs"></i></div>
                     <div class="category-card-bottom">
                         <div class="category-card-info">
-                            <span class="category-card-name">Accessories</span>
+                            <span class="category-card-name">Machinery Supplies</span>
                             <span class="category-card-link">Shop Now <i class="fas fa-arrow-right"></i></span>
                         </div>
                     </div>
@@ -1250,23 +1258,108 @@ foreach ($categoryIconBarConfig as $cfg) {
     </div>
 </section>
 
-<!-- Mobiles & Tech -->
-<section class="skincare-split" aria-label="Mobiles and tech products">
+<!-- Road Construction Services (Quote / Inquiry Section) -->
+<section class="samro-road-section" aria-label="Road construction services">
+    <div class="container">
+        <div class="samro-road-card">
+            <div class="samro-road-content">
+                <span class="samro-road-badge"><i class="fas fa-road"></i> Project &amp; Bulk Services</span>
+                <h2>Road Construction &amp; Civil Works Supply</h2>
+                <p>For road construction projects, heavy infrastructure materials, and custom BOQ supply packages, our engineering desk prepares tailored project quotations. Meanwhile, browse and order irrigation, water supply, building, and house construction products directly online.</p>
+                <div class="samro-road-features">
+                    <span><i class="fas fa-check-circle"></i> Road &amp; Highway Materials</span>
+                    <span><i class="fas fa-check-circle"></i> Drainage &amp; Culvert Solutions</span>
+                    <span><i class="fas fa-check-circle"></i> Bulk Project Pricing</span>
+                    <span><i class="fas fa-check-circle"></i> Direct Site Delivery</span>
+                </div>
+                <div class="samro-road-actions">
+                    <a href="<?php echo BASE_URL; ?>contact.php?topic=road-construction" class="samro-road-btn-primary">
+                        <i class="fas fa-file-signature"></i> Request Road Construction Quote
+                    </a>
+                    <a href="<?php echo BASE_URL; ?>shop.php?category=building-house-construction" class="samro-road-btn-secondary">
+                        <i class="fas fa-building"></i> Shop Building &amp; House Supplies
+                    </a>
+                </div>
+            </div>
+            <div class="samro-road-grid-mini">
+                <a href="<?php echo BASE_URL; ?>shop.php?category=irrigation-systems" class="samro-mini-tile">
+                    <i class="fas fa-tint"></i>
+                    <strong>Irrigation Systems</strong>
+                    <span>Order online</span>
+                </a>
+                <a href="<?php echo BASE_URL; ?>shop.php?category=water-supply" class="samro-mini-tile">
+                    <i class="fas fa-faucet"></i>
+                    <strong>Water Supply</strong>
+                    <span>Pumps, pipes &amp; tanks</span>
+                </a>
+                <a href="<?php echo BASE_URL; ?>shop.php?category=building-house-construction" class="samro-mini-tile">
+                    <i class="fas fa-home"></i>
+                    <strong>Building &amp; House</strong>
+                    <span>Tools &amp; fittings</span>
+                </a>
+                <a href="<?php echo BASE_URL; ?>contact.php?topic=road-construction" class="samro-mini-tile samro-mini-tile--highlight">
+                    <i class="fas fa-road"></i>
+                    <strong>Road Construction</strong>
+                    <span>Request a quote</span>
+                </a>
+            </div>
+        </div>
+    </div>
+</section>
+<style>
+.samro-road-section { padding: clamp(28px, 4vw, 48px) 0; background: #fff; }
+.samro-road-card {
+    background: linear-gradient(135deg, #0E3511 0%, #1B5E20 65%, #144A18 100%);
+    border-radius: 22px;
+    padding: clamp(28px, 4.5vw, 48px);
+    display: grid;
+    grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr);
+    gap: clamp(24px, 4vw, 40px);
+    align-items: center;
+    box-shadow: 0 18px 46px rgba(14, 53, 17, 0.22);
+    border: 1px solid rgba(240, 180, 41, 0.28);
+    position: relative;
+    overflow: hidden;
+}
+.samro-road-badge { display: inline-flex; align-items: center; gap: 7px; padding: 6px 14px; border-radius: 999px; background: rgba(240,180,41,0.18); border: 1px solid rgba(240,180,41,0.45); color: #F7D469; font-size: 11px; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; margin-bottom: 14px; }
+.samro-road-content h2 { font-size: clamp(1.45rem, 2.8vw, 2.1rem); font-weight: 800; color: #fff; line-height: 1.22; margin-bottom: 12px; }
+.samro-road-content p { font-size: 14px; color: rgba(255,255,255,0.86); line-height: 1.75; margin-bottom: 18px; }
+.samro-road-features { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px 18px; margin-bottom: 24px; }
+.samro-road-features span { font-size: 12.5px; color: #E8F3EA; font-weight: 500; display: flex; align-items: center; gap: 8px; }
+.samro-road-features i { color: #F0B429; }
+.samro-road-actions { display: flex; flex-wrap: wrap; gap: 12px; }
+.samro-road-btn-primary { display: inline-flex; align-items: center; gap: 8px; padding: 12px 22px; border-radius: 10px; background: #C98A00; color: #ffffff; font-size: 13px; font-weight: 700; text-decoration: none; transition: all 0.25s; }
+.samro-road-btn-primary:hover { background: #2E7D32; color: #ffffff; transform: translateY(-2px); }
+.samro-road-btn-secondary { display: inline-flex; align-items: center; gap: 8px; padding: 12px 20px; border-radius: 10px; background: rgba(255,255,255,0.1); color: #fff; border: 1.5px solid rgba(255,255,255,0.5); font-size: 13px; font-weight: 600; text-decoration: none; transition: all 0.25s; }
+.samro-road-btn-secondary:hover { background: rgba(255,255,255,0.2); border-color: #fff; }
+.samro-road-grid-mini { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; }
+.samro-mini-tile { display: flex; flex-direction: column; gap: 6px; padding: 20px 18px; border-radius: 16px; background: rgba(255,255,255,0.08); border: 1px solid rgba(255,255,255,0.16); color: #fff; text-decoration: none; transition: all 0.25s; }
+.samro-mini-tile:hover { background: rgba(255,255,255,0.14); transform: translateY(-2px); }
+.samro-mini-tile i { font-size: 22px; color: #F0B429; margin-bottom: 4px; }
+.samro-mini-tile strong { font-size: 13.5px; font-weight: 700; color: #fff; }
+.samro-mini-tile span { font-size: 11.5px; color: rgba(255,255,255,0.78); }
+.samro-mini-tile--highlight { background: rgba(224,168,16,0.22); border-color: rgba(240,180,41,0.65); }
+@media (max-width: 900px) { .samro-road-card { grid-template-columns: 1fr; } }
+@media (max-width: 520px) { .samro-road-features { grid-template-columns: 1fr; } .samro-road-grid-mini { grid-template-columns: 1fr 1fr; gap: 10px; } .samro-mini-tile { padding: 15px 12px; } }
+</style>
+
+<!-- Industrial & Construction Supplies -->
+<section class="skincare-split" aria-label="Electrical, agriculture, construction and machinery supplies">
     <div class="container">
         <div class="skincare-split-wrap">
             <div class="skincare-split-content">
-                <span class="skincare-split-tag">Trusted Mobile &amp; Tech Store</span>
-                <h2>Mobiles, Accessories<br>&amp; Tech Essentials</h2>
-                <p class="skincare-split-lead">Discover smartphones, accessories, audio gear, chargers, and other mobile related items with island wide delivery across Sri Lanka.</p>
+                <span class="skincare-split-tag">Complete Engineering &amp; Farm Supplies</span>
+                <h2>Electrical, Agriculture<br>&amp; Machinery Essentials</h2>
+                <p class="skincare-split-lead">Source dependable electrical gear, agricultural equipment, irrigation &amp; water supply systems, building materials, and industrial machinery parts with island-wide delivery across Sri Lanka.</p>
                 <ul class="skincare-split-list">
-                    <li><i class="fas fa-check"></i> Quality Mobile Products</li>
-                    <li><i class="fas fa-check"></i> Island Wide Delivery</li>
-                    <li><i class="fas fa-check"></i> Mobiles, Accessories &amp; More</li>
-                    <li><i class="fas fa-check"></i> 24/7 Customer Support</li>
+                    <li><i class="fas fa-check"></i> Genuine Electrical &amp; Industrial Parts</li>
+                    <li><i class="fas fa-check"></i> Irrigation, Water &amp; Farm Ready Stock</li>
+                    <li><i class="fas fa-check"></i> Retail &amp; Bulk Project Supply</li>
+                    <li><i class="fas fa-check"></i> Technical Support &amp; Fast Dispatch</li>
                 </ul>
                 <div class="skincare-split-btns">
                     <a href="<?php echo BASE_URL; ?>shop.php" class="skincare-split-btn skincare-split-btn--fill">
-                        <i class="fas fa-shopping-bag"></i> Shop Tech
+                        <i class="fas fa-shopping-bag"></i> Shop Supplies
                     </a>
                     <a href="<?php echo BASE_URL; ?>about.php" class="skincare-split-btn skincare-split-btn--line">
                         Learn More
@@ -1277,42 +1370,42 @@ foreach ($categoryIconBarConfig as $cfg) {
                 </div>
             </div>
             <div class="skincare-split-media">
-                <?php echo render_asset_image('assets/images/M01.png', [
-                    'alt' => 'Computer and tech items at ARIGATO.LK',
+                <?php echo render_asset_image('assets/images/samro-supplies.jpg', [
+                    'alt' => 'Electrical, irrigation, construction and machinery supplies at SAMRO.LK',
                     'width' => 800,
-                    'height' => 1000,
+                    'height' => 600,
                     'loading' => 'lazy',
                     'decoding' => 'async',
                 ]); ?>
             </div>
         </div>
         <div class="skincare-split-trust">
-            <a href="<?php echo BASE_URL; ?>shop.php">
-                <i class="fas fa-mobile-alt"></i>
+            <a href="<?php echo BASE_URL; ?>shop.php?category=electrical-items">
+                <i class="fas fa-bolt"></i>
                 <div>
-                    <strong>Mobiles &amp; Phones</strong>
-                    <span>Latest smartphones for every budget</span>
+                    <strong>Electrical Items</strong>
+                    <span>Cables, breakers, switches &amp; LEDs</span>
                 </div>
             </a>
-            <a href="<?php echo BASE_URL; ?>shop.php">
-                <i class="fas fa-headphones"></i>
+            <a href="<?php echo BASE_URL; ?>shop.php?category=agriculture">
+                <i class="fas fa-seedling"></i>
                 <div>
-                    <strong>Accessories</strong>
-                    <span>Cases, chargers, cables and more</span>
+                    <strong>Agriculture</strong>
+                    <span>Tools, sprayers &amp; farm essentials</span>
                 </div>
             </a>
-            <a href="<?php echo BASE_URL; ?>shop.php">
-                <i class="fas fa-truck"></i>
+            <a href="<?php echo BASE_URL; ?>shop.php?category=water-supply">
+                <i class="fas fa-faucet"></i>
                 <div>
-                    <strong>Island Wide</strong>
-                    <span>Delivery Across Sri Lanka</span>
+                    <strong>Irrigation &amp; Water</strong>
+                    <span>Pumps, pipes, valves &amp; drip kits</span>
                 </div>
             </a>
-            <a href="<?php echo BASE_URL; ?>shop.php">
-                <i class="fas fa-shield-alt"></i>
+            <a href="<?php echo BASE_URL; ?>shop.php?category=machinery-supplies">
+                <i class="fas fa-cogs"></i>
                 <div>
-                    <strong>Quality Assured</strong>
-                    <span>Trusted mobile and tech products</span>
+                    <strong>Machinery Supplies</strong>
+                    <span>Spare parts, bearings &amp; safety gear</span>
                 </div>
             </a>
         </div>
@@ -1327,15 +1420,15 @@ foreach ($categoryIconBarConfig as $cfg) {
                 <div class="home-about-panel-inner">
                     <div class="home-about-copy">
                         <p class="home-about-tag"><?php echo STORE_OWNER; ?></p>
-                        <h2>About <em>ARIGATO.LK</em></h2>
-                        <p class="home-about-lead">Your destination for mobiles, accessories, and reliable tech products across Sri Lanka.</p>
+                        <h2>About <em>SAMRO.LK</em></h2>
+                        <p class="home-about-lead">Your trusted partner for electrical items, agriculture equipment, irrigation &amp; water supply, construction materials, and machinery supplies across Sri Lanka.</p>
                     </div>
                     <div class="home-about-facts">
                         <div class="home-about-fact">
-                            <i class="fas fa-laptop"></i>
+                            <i class="fas fa-hard-hat"></i>
                             <div>
-                                <strong>Trusted Tech</strong>
-                                <span>Reliable mobile products</span>
+                                <strong>Construction &amp; Road</strong>
+                                <span>Materials &amp; project quotes</span>
                             </div>
                         </div>
                         <div class="home-about-fact">
@@ -1367,10 +1460,10 @@ foreach ($categoryIconBarConfig as $cfg) {
                 </div>
             </div>
             <div class="home-about-photo">
-                <?php echo render_asset_image('assets/images/pic1..png', [
-                    'alt' => 'ARIGATO.LK mobile store',
+                <?php echo render_asset_image('assets/images/samro-storefront.jpg', [
+                    'alt' => 'SAMRO.LK — Samro International Holding (Pvt) Ltd storefront showroom',
                     'width' => 720,
-                    'height' => 360,
+                    'height' => 405,
                     'loading' => 'lazy',
                     'decoding' => 'async',
                 ]); ?>
@@ -1384,15 +1477,15 @@ foreach ($categoryIconBarConfig as $cfg) {
             <div class="home-about-strip-item">
                 <i class="fas fa-map-marker-alt"></i>
                 <div>
-                    <strong>Store Location</strong>
-                    <span>Dehiaththakandiya, Sri Lanka</span>
+                    <strong>Office Location</strong>
+                    <span>192/1, Neboda Road, Mathugama</span>
                 </div>
             </div>
             <div class="home-about-strip-item">
-                <i class="fas fa-spa"></i>
+                <i class="fas fa-tools"></i>
                 <div>
-                    <strong>Mobiles &amp; Tech</strong>
-                    <span>Reliable products and accessories</span>
+                    <strong>Complete Range</strong>
+                    <span>Electric, Agri, Construction &amp; Machinery</span>
                 </div>
             </div>
             <div class="home-about-strip-item">
@@ -1405,8 +1498,8 @@ foreach ($categoryIconBarConfig as $cfg) {
             <div class="home-about-strip-item">
                 <i class="fas fa-headset"></i>
                 <div>
-                    <strong>Customer Support</strong>
-                    <span>We're here to help</span>
+                    <strong>Project Support</strong>
+                    <span>Quotes &amp; technical help</span>
                 </div>
             </div>
         </div>

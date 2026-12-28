@@ -1,5 +1,5 @@
 <?php
-$pageTitle = "Privacy Policy - ARIGATO.LK";
+$pageTitle = "Privacy Policy - SAMRO.LK";
 require_once __DIR__ . '/partials/header.php';
 ?>
 

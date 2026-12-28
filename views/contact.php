@@ -1,13 +1,23 @@
 <?php
-$pageTitle = "Contact Us - ARIGATO.LK";
+$pageTitle = "Contact Us - SAMRO.LK";
 require_once __DIR__ . '/../config/app.php';
 require_once __DIR__ . '/../helpers/sms.php';
 require_once __DIR__ . '/partials/header.php';
 
+$requestedTopic = strtolower(trim((string)($_GET['topic'] ?? '')));
+$selectedTopic = 'General Enquiry';
+if ($requestedTopic === 'road-construction' || $requestedTopic === 'road') {
+    $selectedTopic = 'Road Construction Quote';
+} elseif ($requestedTopic === 'bulk' || $requestedTopic === 'wholesale') {
+    $selectedTopic = 'Wholesale / Bulk Order';
+} elseif ($requestedTopic === 'machinery') {
+    $selectedTopic = 'Machinery Supplies Inquiry';
+}
+
 $contactBannerUrl = null;
 $contactBannerRoot = dirname(__DIR__);
 foreach (['webp', 'jpg', 'jpeg', 'png'] as $ext) {
-    $candidate = 'assets/images/contact/ezymart-contact-banner.' . $ext;
+    $candidate = 'assets/images/contact/samro-contact-banner.' . $ext;
     if (is_file($contactBannerRoot . '/' . $candidate)) {
         $contactBannerUrl = asset_image_url($candidate);
         break;
@@ -16,11 +26,11 @@ foreach (['webp', 'jpg', 'jpeg', 'png'] as $ext) {
 ?>
 
 <style>
-/* ===== ARIGATO.LK Contact Page (matches About design) ===== */
+/* ===== SAMRO.LK Contact Page (matches About design) ===== */
 .lumak-contact-hero {
     position: relative;
     padding: clamp(56px, 10vw, 88px) 0 clamp(110px, 15vw, 140px);
-    background: #D49A0A;
+    background: #1B5E20;
     overflow: hidden;
     text-align: center;
     color: #fff;
@@ -29,7 +39,7 @@ foreach (['webp', 'jpg', 'jpeg', 'png'] as $ext) {
     align-items: center;
 }
 .lumak-contact-hero.has-banner {
-    background: #8A6508;
+    background: #0E3511;
 }
 .lumak-contact-hero-bg {
     position: absolute;
@@ -48,8 +58,8 @@ foreach (['webp', 'jpg', 'jpeg', 'png'] as $ext) {
     inset: 0;
     z-index: 1;
     background:
-        linear-gradient(180deg, rgba(138, 101, 8, 0.55) 0%, rgba(196, 138, 10, 0.72) 52%, rgba(110, 80, 6, 0.88) 100%),
-        linear-gradient(90deg, rgba(138, 101, 8, 0.35) 0%, transparent 35%, transparent 65%, rgba(138, 101, 8, 0.35) 100%);
+        linear-gradient(180deg, rgba(14, 53, 17, 0.55) 0%, rgba(27, 94, 32, 0.72) 52%, rgba(10, 40, 13, 0.88) 100%),
+        linear-gradient(90deg, rgba(14, 53, 17, 0.35) 0%, transparent 35%, transparent 65%, rgba(14, 53, 17, 0.35) 100%);
     pointer-events: none;
 }
 .lumak-contact-hero .container {
@@ -112,7 +122,7 @@ foreach (['webp', 'jpg', 'jpeg', 'png'] as $ext) {
     letter-spacing: -0.02em;
 }
 .lumak-contact-hero h1 span {
-    background: #FFF3D6;
+    background: #E8F3EA;
     -webkit-background-clip: text;
     -webkit-text-fill-color: transparent;
     background-clip: text;
@@ -149,8 +159,8 @@ foreach (['webp', 'jpg', 'jpeg', 'png'] as $ext) {
     z-index: 2;
     background: #fff;
     border-radius: 18px;
-    border: 1px solid #ebe0ff;
-    box-shadow: 0 16px 48px rgba(229, 169, 26, 0.12);
+    border: 1px solid #D4E6D6;
+    box-shadow: 0 16px 48px rgba(27, 94, 32, 0.12);
     overflow: hidden;
 }
 .lumak-contact-quick-item {
@@ -160,14 +170,14 @@ foreach (['webp', 'jpg', 'jpeg', 'png'] as $ext) {
     text-align: center;
     gap: 8px;
     padding: clamp(18px, 3vw, 24px) 12px;
-    border-right: 1px solid #FFE8A8;
+    border-right: 1px solid #D8EAD9;
     text-decoration: none;
     color: inherit;
     transition: background 0.2s;
 }
 a.lumak-contact-quick-item {
     cursor: pointer;
-    -webkit-tap-highlight-color: rgba(229, 169, 26, 0.12);
+    -webkit-tap-highlight-color: rgba(27, 94, 32, 0.12);
 }
 .lumak-contact-quick-item--static {
     cursor: default;
@@ -178,13 +188,13 @@ a.lumak-contact-quick-item {
     width: 44px;
     height: 44px;
     border-radius: 12px;
-    background: #D49A0A;
+    background: #1B5E20;
     color: #fff;
     display: flex;
     align-items: center;
     justify-content: center;
     font-size: 17px;
-    box-shadow: 0 6px 18px rgba(229, 169, 26, 0.25);
+    box-shadow: 0 6px 18px rgba(27, 94, 32, 0.25);
 }
 .lumak-contact-quick-item strong {
     font-size: 12px;
@@ -206,7 +216,7 @@ a.lumak-contact-quick-item {
 
 .lumak-contact-body {
     padding: clamp(48px, 7vw, 72px) 0 clamp(56px, 8vw, 80px);
-    background: #FFF8E6;
+    background: #F4F8F4;
 }
 
 .lumak-contact-grid {
@@ -228,28 +238,28 @@ a.lumak-contact-quick-item {
     align-items: flex-start;
     gap: 16px;
     background: #fff;
-    border: 1px solid #ebe0ff;
+    border: 1px solid #D4E6D6;
     border-radius: 16px;
     padding: 22px 20px;
     transition: transform 0.25s, box-shadow 0.25s, border-color 0.25s;
 }
 .lumak-contact-info-card:hover {
     transform: translateY(-2px);
-    border-color: #d4c0ff;
-    box-shadow: 0 12px 32px rgba(229, 169, 26, 0.08);
+    border-color: #A8CCA9;
+    box-shadow: 0 12px 32px rgba(27, 94, 32, 0.08);
 }
 .lumak-contact-info-icon {
     width: 48px;
     height: 48px;
     flex-shrink: 0;
     border-radius: 14px;
-    background: #D49A0A;
+    background: #1B5E20;
     color: #fff;
     display: flex;
     align-items: center;
     justify-content: center;
     font-size: 18px;
-    box-shadow: 0 6px 18px rgba(229, 169, 26, 0.25);
+    box-shadow: 0 6px 18px rgba(27, 94, 32, 0.25);
 }
 .lumak-contact-info-icon.whatsapp { background: #25d366; box-shadow: 0 6px 18px rgba(37, 211, 102, 0.25); }
 .lumak-contact-info-content h3 {
@@ -265,7 +275,7 @@ a.lumak-contact-quick-item {
     margin: 0;
 }
 .lumak-contact-info-content a {
-    color: #E5A91A;
+    color: #2E7D32;
     font-weight: 600;
     text-decoration: none;
 }
@@ -285,8 +295,8 @@ a.lumak-contact-quick-item {
     width: 36px;
     height: 36px;
     border-radius: 50%;
-    background: #C48A0A;
-    border: 1px solid #C48A0A;
+    background: #1B5E20;
+    border: 1px solid #1B5E20;
     color: #fff;
     display: flex;
     align-items: center;
@@ -296,8 +306,8 @@ a.lumak-contact-quick-item {
     transition: all 0.2s;
 }
 .lumak-contact-social a:hover {
-    background: #8A6508;
-    border-color: #8A6508;
+    background: #0E3511;
+    border-color: #0E3511;
     color: #fff;
     transform: translateY(-2px);
 }
@@ -336,15 +346,15 @@ a.lumak-contact-quick-item {
 
 .lumak-contact-form-card {
     background: #fff;
-    border: 1px solid #ebe0ff;
+    border: 1px solid #D4E6D6;
     border-radius: 24px;
     overflow: hidden;
-    box-shadow: 0 20px 60px rgba(229, 169, 26, 0.1);
+    box-shadow: 0 20px 60px rgba(27, 94, 32, 0.1);
     font-family: 'Poppins', system-ui, -apple-system, sans-serif;
 }
 .lumak-contact-form-header {
     padding: clamp(24px, 4vw, 32px) clamp(24px, 4vw, 36px);
-    background: #D49A0A;
+    background: #1B5E20;
     color: #fff;
     position: relative;
     overflow: hidden;
@@ -448,9 +458,9 @@ a.lumak-contact-quick-item {
 .lumak-contact-form .form-group input:focus,
 .lumak-contact-form .form-group textarea:focus,
 .lumak-contact-form .form-group select:focus {
-    border-color: #E5A91A;
+    border-color: #2E7D32;
     background: #fff;
-    box-shadow: 0 0 0 3px rgba(229, 169, 26, 0.08);
+    box-shadow: 0 0 0 3px rgba(27, 94, 32, 0.08);
 }
 .lumak-contact-form .form-group textarea {
     min-height: 120px;
@@ -460,12 +470,12 @@ a.lumak-contact-quick-item {
     position: absolute;
     left: 14px;
     top: 39px;
-    color: #E5A91A;
+    color: #2E7D32;
     font-size: 14px;
     pointer-events: none;
     opacity: 0.85;
 }
-.lumak-contact-form .form-group:focus-within .input-icon { color: #E5A91A; }
+.lumak-contact-form .form-group:focus-within .input-icon { color: #2E7D32; }
 
 .lumak-contact-form-actions {
     margin-top: 8px;
@@ -491,15 +501,15 @@ a.lumak-contact-quick-item {
     width: 100%;
     flex: none;
     min-width: 0;
-    background: #D49A0A;
+    background: #1B5E20;
     color: #fff;
-    box-shadow: 0 8px 22px rgba(229, 169, 26, 0.28);
+    box-shadow: 0 8px 22px rgba(27, 94, 32, 0.28);
     cursor: pointer;
     opacity: 1;
 }
 .lumak-contact-btn.submit:hover {
     transform: translateY(-2px);
-    box-shadow: 0 12px 28px rgba(229, 169, 26, 0.35);
+    box-shadow: 0 12px 28px rgba(27, 94, 32, 0.35);
     color: #fff;
 }
 .lumak-contact-btn.submit.is-loading {
@@ -559,7 +569,7 @@ a.lumak-contact-quick-item {
     background: #fff;
     border-radius: 22px;
     overflow: hidden;
-    box-shadow: 0 24px 64px rgba(196, 138, 10, 0.22);
+    box-shadow: 0 24px 64px rgba(27, 94, 32, 0.22);
     transform: translateY(16px) scale(0.98);
     transition: transform 0.28s ease;
 }
@@ -569,7 +579,7 @@ a.lumak-contact-quick-item {
 .lumak-contact-success-head {
     padding: 28px 28px 20px;
     text-align: center;
-    background: #D49A0A;
+    background: #1B5E20;
     color: #fff;
 }
 .lumak-contact-success-icon {
@@ -611,11 +621,11 @@ a.lumak-contact-quick-item {
     padding: 12px 20px;
     margin-bottom: 18px;
     border-radius: 12px;
-    background: #FFF8E6;
+    background: #F4F8F4;
     border: 2px dashed #b8d4ff;
     font-size: 1.35rem;
     font-weight: 800;
-    color: #D4A017;
+    color: #1B5E20;
     letter-spacing: 0.06em;
 }
 .lumak-contact-success-note {
@@ -642,7 +652,7 @@ a.lumak-contact-quick-item {
     padding: 14px 22px;
     border: none;
     border-radius: 12px;
-    background: #D49A0A;
+    background: #1B5E20;
     color: #fff;
     font-family: 'Poppins', system-ui, sans-serif;
     font-size: 14px;
@@ -652,7 +662,7 @@ a.lumak-contact-quick-item {
 }
 .lumak-contact-success-close:hover {
     transform: translateY(-1px);
-    box-shadow: 0 8px 20px rgba(229, 169, 26, 0.25);
+    box-shadow: 0 8px 20px rgba(27, 94, 32, 0.25);
 }
 
 .lumak-contact-section-head {
@@ -681,7 +691,7 @@ a.lumak-contact-quick-item {
 }
 .lumak-contact-help-card {
     background: #fff;
-    border: 1px solid #ebe0ff;
+    border: 1px solid #D4E6D6;
     border-radius: 16px;
     padding: 22px 20px;
     text-align: center;
@@ -690,15 +700,15 @@ a.lumak-contact-quick-item {
     transition: all 0.25s;
 }
 .lumak-contact-help-card:hover {
-    border-color: #E5A91A;
+    border-color: #2E7D32;
     background: #faf8ff;
     transform: translateY(-3px);
-    box-shadow: 0 12px 32px rgba(229, 169, 26, 0.08);
+    box-shadow: 0 12px 32px rgba(27, 94, 32, 0.08);
     color: inherit;
 }
 .lumak-contact-help-card i {
     font-size: 24px;
-    color: #E5A91A;
+    color: #2E7D32;
     margin-bottom: 12px;
     display: block;
 }
@@ -718,8 +728,8 @@ a.lumak-contact-quick-item {
 .lumak-contact-map-wrap {
     border-radius: 22px;
     overflow: hidden;
-    border: 1px solid #ebe0ff;
-    box-shadow: 0 16px 48px rgba(229, 169, 26, 0.08);
+    border: 1px solid #D4E6D6;
+    box-shadow: 0 16px 48px rgba(27, 94, 32, 0.08);
     background: #fff;
     margin-bottom: clamp(32px, 5vw, 48px);
 }
@@ -734,15 +744,15 @@ a.lumak-contact-quick-item {
     align-items: center;
     gap: 16px;
     padding: 20px 24px;
-    border-top: 1px solid #FFE8A8;
+    border-top: 1px solid #D8EAD9;
     flex-wrap: wrap;
 }
 .lumak-contact-map-footer > i {
     width: 48px;
     height: 48px;
     border-radius: 14px;
-    background: #FFF3D6;
-    color: #E5A91A;
+    background: #E8F3EA;
+    color: #2E7D32;
     display: flex;
     align-items: center;
     justify-content: center;
@@ -761,11 +771,11 @@ a.lumak-contact-quick-item {
     margin: 0;
     line-height: 1.5;
 }
-.lumak-contact-map-footer a { color: #E5A91A; font-weight: 600; text-decoration: none; }
+.lumak-contact-map-footer a { color: #2E7D32; font-weight: 600; text-decoration: none; }
 .lumak-contact-map-footer a:hover { text-decoration: underline; }
 
 .lumak-contact-cta {
-    background: #D49A0A;
+    background: #1B5E20;
     border-radius: 22px;
     padding: clamp(36px, 5vw, 48px) clamp(24px, 4vw, 40px);
     text-align: center;
@@ -812,12 +822,12 @@ a.lumak-contact-quick-item {
 }
 .lumak-contact-cta-btn.primary {
     background: #fff;
-    color: #E5A91A;
+    color: #2E7D32;
     box-shadow: 0 6px 20px rgba(0,0,0,0.12);
 }
 .lumak-contact-cta-btn.primary:hover {
     transform: translateY(-2px);
-    color: #D4A017;
+    color: #1B5E20;
 }
 .lumak-contact-cta-btn.secondary {
     background: rgba(255,255,255,0.12);
@@ -837,7 +847,7 @@ a.lumak-contact-quick-item {
 @media (max-width: 768px) {
     .lumak-contact-quick { grid-template-columns: repeat(2, minmax(0, 1fr)); }
     .lumak-contact-quick-item:nth-child(2) { border-right: none; }
-    .lumak-contact-quick-item:nth-child(-n+2) { border-bottom: 1px solid #FFE8A8; }
+    .lumak-contact-quick-item:nth-child(-n+2) { border-bottom: 1px solid #D8EAD9; }
     .lumak-contact-form .form-row { grid-template-columns: 1fr; }
     .lumak-contact-btn.submit { width: 100%; }
 }
@@ -883,7 +893,7 @@ a.lumak-contact-quick-item {
             <i class="fas fa-phone-alt"></i>
             <strong>Call Us</strong>
             <span class="lumak-contact-quick-phones">
-                <?php echo render_store_phone_numbers([STORE_PHONE_1, STORE_PHONE_2], [
+                <?php echo render_store_phone_numbers(array_filter([STORE_PHONE_1, STORE_PHONE_2, defined('STORE_PHONE_3') ? STORE_PHONE_3 : '']), [
                     'table_class' => 'store-phone-table--sm',
                     'attrs' => ['data-turbo' => 'false'],
                 ]); ?>
@@ -925,7 +935,15 @@ a.lumak-contact-quick-item {
                     <div class="lumak-contact-info-icon"><i class="fas fa-phone-alt"></i></div>
                     <div class="lumak-contact-info-content">
                         <h3>Phone</h3>
-                        <?php echo render_store_phone_numbers([STORE_PHONE_1, STORE_PHONE_2], ['attrs' => ['data-turbo' => 'false']]); ?>
+                        <?php echo render_store_phone_numbers(array_filter([STORE_PHONE_1, STORE_PHONE_2, defined('STORE_PHONE_3') ? STORE_PHONE_3 : '']), ['attrs' => ['data-turbo' => 'false']]); ?>
+                    </div>
+                </div>
+
+                <div class="lumak-contact-info-card">
+                    <div class="lumak-contact-info-icon"><i class="fas fa-envelope"></i></div>
+                    <div class="lumak-contact-info-content">
+                        <h3>Email</h3>
+                        <p><a href="mailto:<?php echo STORE_EMAIL; ?>"><?php echo STORE_EMAIL; ?></a><?php if (defined('STORE_EMAIL_2') && STORE_EMAIL_2 !== ''): ?><br><a href="mailto:<?php echo STORE_EMAIL_2; ?>"><?php echo STORE_EMAIL_2; ?></a><?php endif; ?></p>
                     </div>
                 </div>
 
@@ -941,7 +959,7 @@ a.lumak-contact-quick-item {
                     <div class="lumak-contact-info-icon"><i class="fas fa-clock"></i></div>
                     <div class="lumak-contact-info-content">
                         <h3>Working Hours</h3>
-                        <p>Monday – Saturday: 8:00 AM – 6:00 PM<br>Sunday: Closed<br><span style="font-size:12px;color:#E5A91A;">24/7 online ordering available</span></p>
+                        <p>Monday – Saturday: 8:00 AM – 6:00 PM<br>Sunday: Closed<br><span style="font-size:12px;color:#2E7D32;">24/7 online ordering available</span></p>
                     </div>
                 </div>
 
@@ -989,12 +1007,16 @@ a.lumak-contact-quick-item {
                         <div class="form-group">
                             <label for="contactTopic">Topic</label>
                             <select id="contactTopic" name="topic">
-                                <option value="General Enquiry">General Enquiry</option>
+                                <option value="General Enquiry"<?php echo $selectedTopic === 'General Enquiry' ? ' selected' : ''; ?>>General Enquiry</option>
+                                <option value="Road Construction Quote"<?php echo $selectedTopic === 'Road Construction Quote' ? ' selected' : ''; ?>>Road Construction Quote / Project BOQ</option>
+                                <option value="Irrigation & Water Systems">Irrigation &amp; Water Systems</option>
+                                <option value="Building & House Construction">Building &amp; House Construction</option>
+                                <option value="Electrical & Agriculture Supplies">Electrical &amp; Agriculture Supplies</option>
+                                <option value="Machinery Supplies Inquiry"<?php echo $selectedTopic === 'Machinery Supplies Inquiry' ? ' selected' : ''; ?>>Machinery Supplies Inquiry</option>
                                 <option value="Order Question">Order Question</option>
                                 <option value="Shipping & Delivery">Shipping &amp; Delivery</option>
                                 <option value="Returns & Refunds">Returns &amp; Refunds</option>
-                                <option value="Product Question">Product Question</option>
-                                <option value="Wholesale / Bulk Order">Wholesale / Bulk Order</option>
+                                <option value="Wholesale / Bulk Order"<?php echo $selectedTopic === 'Wholesale / Bulk Order' ? ' selected' : ''; ?>>Wholesale / Bulk Order</option>
                             </select>
                         </div>
                         <div class="form-group">
@@ -1085,11 +1107,11 @@ a.lumak-contact-quick-item {
 
         <!-- CTA -->
         <div class="lumak-contact-cta">
-            <h3>Ready to Explore Tech Products?</h3>
-            <p>Browse our mobile and tech collections and find the right products for work, study, and everyday use.</p>
+            <h3>Ready to Explore Our Supplies?</h3>
+            <p>Browse electrical items, agriculture equipment, irrigation &amp; water supply, building &amp; house materials, and machinery supplies — or send us your road construction project inquiry.</p>
             <div class="lumak-contact-cta-btns">
                 <a href="<?php echo BASE_URL; ?>shop.php" class="lumak-contact-cta-btn primary"><i class="fas fa-shopping-bag"></i> Shop Now</a>
-                <a href="<?php echo BASE_URL; ?>about.php" class="lumak-contact-cta-btn secondary"><i class="fas fa-heart"></i> About ARIGATO.LK</a>
+                <a href="<?php echo BASE_URL; ?>about.php" class="lumak-contact-cta-btn secondary"><i class="fas fa-tools"></i> About SAMRO.LK</a>
             </div>
         </div>
 

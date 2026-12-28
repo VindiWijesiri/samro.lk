@@ -1,5 +1,5 @@
 <?php
-$pageTitle = 'My Warranty Claims - ARIGATO.LK';
+$pageTitle = 'My Warranty Claims - SAMRO.LK';
 require_once __DIR__ . '/../config/app.php';
 require_once __DIR__ . '/../dal/WarrantyClaimDAL.php';
 

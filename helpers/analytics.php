@@ -1,6 +1,6 @@
 <?php
 /**
- * ARIGATO.LK — Google Analytics 4 (GA4) via gtag.js
+ * SAMRO.LK — Google Analytics 4 (GA4) via gtag.js
  */
 
 require_once __DIR__ . '/../dal/SiteSettingsDAL.php';

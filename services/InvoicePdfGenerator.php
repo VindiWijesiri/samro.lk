@@ -1,6 +1,6 @@
 <?php
 /**
- * ARIGATO.LK — professional PDF invoice generator (FPDF).
+ * SAMRO.LK — professional PDF invoice generator (FPDF).
  * Layout matches helpers/invoice.php HTML preview (admin template).
  */
 
@@ -127,7 +127,7 @@ class InvoicePdfGenerator extends FPDF
         $this->SetXY(15, 9);
         $this->SetFont('Arial', 'B', 18);
         $this->SetTextColor(255, 255, 255);
-        $this->Cell(120, 7, $this->encode($this->settings['company_name'] ?? 'ARIGATO.LK'), 0, 1);
+        $this->Cell(120, 7, $this->encode($this->settings['company_name'] ?? 'SAMRO.LK'), 0, 1);
 
         $this->SetX(15);
         $this->SetFont('Arial', '', 8);

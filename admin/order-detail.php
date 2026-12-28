@@ -342,7 +342,7 @@ if ($from === 'whatsapp' || $order['payment_method'] === 'whatsapp') {
                 </div>
 
                 <div class="admin-footer">
-                    <p>&copy; 2026 ARIGATO.LK. All rights reserved.</p>
+                    <p>&copy; 2026 SAMRO.LK. All rights reserved.</p>
                 </div>
             </div>
         </main>

@@ -88,7 +88,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     if (!in_array($warrantyPeriod, $warrantyOptions, true)) {
         $warrantyPeriod = '';
     }
-    $author = trim($_POST['author'] ?? 'ARIGATO.LK');
+    $author = trim($_POST['author'] ?? 'SAMRO.LK');
     $status = $_POST['status'] ?? 'active';
     $featured = isset($_POST['featured']) ? 1 : 0;
     $hasVariations = isset($_POST['has_variations']) ? 1 : 0;
@@ -306,7 +306,7 @@ $adminName = $_SESSION['user_name'] ?? 'Admin';
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <?php require_once __DIR__ . '/partials/favicon.php'; ?>
-    <title><?php echo $isEdit ? 'Edit Product' : 'Add Product'; ?> - Admin | ARIGATO.LK</title>
+    <title><?php echo $isEdit ? 'Edit Product' : 'Add Product'; ?> - Admin | SAMRO.LK</title>
     <link rel="stylesheet" href="<?php echo BASE_URL; ?>assets/css/admin.css">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
     <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
@@ -798,7 +798,7 @@ $adminName = $_SESSION['user_name'] ?? 'Admin';
                                 <div class="form-group">
                                     <label for="author">Author</label>
                                     <input type="text" id="author" name="author" class="form-control" 
-                                           value="<?php echo htmlspecialchars($editProduct['author'] ?? 'ARIGATO.LK'); ?>">
+                                           value="<?php echo htmlspecialchars($editProduct['author'] ?? 'SAMRO.LK'); ?>">
                                 </div>
                                 
                                 <div class="form-group">
@@ -894,7 +894,7 @@ $adminName = $_SESSION['user_name'] ?? 'Admin';
 
                 <!-- Footer -->
                 <div class="admin-footer">
-                    <p>&copy; 2026 ARIGATO.LK. All rights reserved.</p>
+                    <p>&copy; 2026 SAMRO.LK. All rights reserved.</p>
                 </div>
             </div>
         </main>

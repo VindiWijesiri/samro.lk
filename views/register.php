@@ -1,7 +1,7 @@
 <?php
-$pageTitle = "Register - ARIGATO.LK";
+$pageTitle = "Register - SAMRO.LK";
 require_once __DIR__ . '/../config/app.php';
-$pagePreloadImages = [asset_image_url('assets/images/login-couple2.png')];
+$pagePreloadImages = [asset_image_url('assets/images/samro-register-side.jpg')];
 require_once __DIR__ . '/partials/header.php';
 
 // Get flash messages
@@ -20,7 +20,7 @@ unset($_SESSION['register_error'], $_SESSION['register_success'], $_SESSION['reg
             <!-- Left: Register Form -->
             <div class="login-form-container">
                 <h1>Create Your Account</h1>
-                <p class="login-subtitle">Join ARIGATO.LK and start shopping for quality tech products</p>
+                <p class="login-subtitle">Join SAMRO.LK to order electrical, agriculture, construction &amp; machinery supplies</p>
 
                 <?php if ($registerError): ?>
                     <div class="alert alert-error">
@@ -113,8 +113,8 @@ unset($_SESSION['register_error'], $_SESSION['register_success'], $_SESSION['reg
 
             <!-- Right: Branding Panel -->
             <div class="login-brand-panel">
-                <?php echo render_asset_image('assets/images/login-couple2.png', [
-                    'alt' => 'Style That Defines You',
+                <?php echo render_asset_image('assets/images/samro-register-side.jpg', [
+                    'alt' => 'SAMRO.LK Agriculture, Irrigation & Greenhouse Supplies',
                     'class' => 'brand-panel-img',
                     'fetchpriority' => 'high',
                     'loading' => 'eager',

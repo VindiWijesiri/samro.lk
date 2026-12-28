@@ -1,5 +1,5 @@
 <?php
-$pageTitle = "Your Cart - ARIGATO.LK";
+$pageTitle = "Your Cart - SAMRO.LK";
 require_once __DIR__ . '/partials/header.php';
 require_once __DIR__ . '/../dal/CartDAL.php';
 require_once __DIR__ . '/../dal/ProductDAL.php';
@@ -126,7 +126,7 @@ try {
 .cart-qty { display: inline-flex; align-items: center; border: 1.5px solid #F5E6B8; border-radius: 8px; overflow: hidden; }
 .cart-qty form { display: inline-flex; margin: 0; padding: 0; }
 .cart-qty button { width: 32px; height: 32px; border: none; background: var(--purple-soft, #FFF8E6); cursor: pointer; font-size: 14px; font-weight: 600; color: var(--purple-dark, #D4A017); display: flex; align-items: center; justify-content: center; }
-.cart-qty button:hover { background: #D49A0A; color: #1a1a1a; }
+.cart-qty button:hover { background: #1B5E20; color: #ffffff; }
 .cart-qty span { width: 36px; text-align: center; font-size: 13px; font-weight: 600; color: var(--purple-dark, #D4A017); line-height: 32px; }
 
 .cart-total-price { font-size: 14px; font-weight: 700; color: var(--purple-dark, #D4A017); }
@@ -148,7 +148,7 @@ try {
 .summary-row.total strong { font-size: 20px; font-weight: 800; color: var(--purple-dark, #D4A017); }
 .summary-points { font-size: 11px; color: #888; margin-top: 8px; text-align: center; }
 
-.btn-checkout { display: flex; align-items: center; justify-content: center; gap: 10px; width: 100%; padding: 15px; background: #D49A0A; color: #1a1a1a; border: none; border-radius: 10px; font-size: 14px; font-weight: 600; cursor: pointer; margin-top: 18px; font-family: 'Poppins', sans-serif; transition: all 0.3s; text-decoration: none; }
+.btn-checkout { display: flex; align-items: center; justify-content: center; gap: 10px; width: 100%; padding: 15px; background: #1B5E20; color: #ffffff; border: none; border-radius: 10px; font-size: 14px; font-weight: 600; cursor: pointer; margin-top: 18px; font-family: 'Poppins', sans-serif; transition: all 0.3s; text-decoration: none; }
 .btn-checkout:hover { background: #D4A017; box-shadow: 0 6px 20px rgba(229, 169, 26, 0.25); transform: translateY(-1px); }
 .btn-checkout i { background: rgba(255,255,255,0.15); padding: 5px 8px; border-radius: 6px; }
 
@@ -162,7 +162,7 @@ try {
 .promo-input input { flex: 1; padding: 10px 14px; border: 1.5px solid #F5E6B8; border-radius: 8px; font-size: 12px; font-family: 'Poppins', sans-serif; outline: none; }
 .promo-input input:focus { border-color: var(--purple-primary, #E5A91A); box-shadow: 0 0 0 3px rgba(229, 169, 26, 0.1); }
 .promo-input button { padding: 10px 18px; background: var(--purple-lavender, #FFE8A8); color: var(--purple-dark, #D4A017); border: none; border-radius: 8px; font-size: 12px; font-weight: 600; cursor: pointer; font-family: 'Poppins', sans-serif; }
-.promo-input button:hover { background: #D49A0A; color: #1a1a1a; }
+.promo-input button:hover { background: #1B5E20; color: #ffffff; }
 
 /* Trust Badges in Summary */
 .checkout-trust { margin-top: 22px; padding-top: 18px; border-top: 1px solid #FFE8A8; }
@@ -282,7 +282,7 @@ try {
 .cart-suggest-price .old { font-size: 11px; color: #bbb; text-decoration: line-through; }
 .cart-suggest-action { padding: 0 14px 14px; }
 .cart-suggest-btn { display: flex; align-items: center; justify-content: center; gap: 6px; width: 100%; padding: 9px; background: #fff; color: var(--purple-primary, #E5A91A); border: 1.5px solid #F5E6B8; border-radius: 8px; font-family: 'Poppins', sans-serif; font-size: 11px; font-weight: 600; cursor: pointer; transition: all 0.2s; }
-.cart-suggest-btn:hover { background: #D49A0A; color: #1a1a1a; border-color: #E5A91A; }
+.cart-suggest-btn:hover { background: #1B5E20; color: #ffffff; border-color: #1B5E20; }
 </style>
 
 <!-- Breadcrumb -->

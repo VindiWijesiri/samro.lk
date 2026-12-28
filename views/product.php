@@ -691,7 +691,7 @@ $productShareMessage = $product['name'] . ' — ' . $productSharePrice . ' ' . $
     display: flex; align-items: center; justify-content: center;
     transition: all 0.2s;
 }
-.qty-btn:hover { background: #D49A0A; color: #1a1a1a; }
+.qty-btn:hover { background: #1B5E20; color: #ffffff; }
 .qty-input {
     width: 50px; height: 40px;
     border: none; border-left: 1px solid #e8ecf5; border-right: 1px solid #e8ecf5;
@@ -720,7 +720,7 @@ $productShareMessage = $product['name'] . ' — ' . $productSharePrice . ' ' . $
     font-family: 'Poppins', sans-serif;
     transition: all 0.3s;
 }
-.btn-buy-now:hover { background: #D49A0A; color: #1a1a1a; transform: translateY(-1px); box-shadow: 0 6px 20px rgba(0,82,212,0.3); }
+.btn-buy-now:hover { background: #1B5E20; color: #ffffff; transform: translateY(-1px); box-shadow: 0 6px 20px rgba(27,94,32,0.3); }
 
 /* Trust Badges */
 .trust-badges {

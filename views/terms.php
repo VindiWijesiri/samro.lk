@@ -1,5 +1,5 @@
 <?php
-$pageTitle = "Terms & Conditions - ARIGATO.LK";
+$pageTitle = "Terms & Conditions - SAMRO.LK";
 require_once __DIR__ . '/partials/header.php';
 ?>
 
@@ -53,12 +53,12 @@ require_once __DIR__ . '/partials/header.php';
                 <p>We reserve the right to suspend or terminate accounts involved in fraudulent, abusive, or suspicious activity, or that violate these Terms &amp; Conditions.</p>
 
                 <h2>5. Products and Services</h2>
-                <p><?php echo SITE_NAME; ?> is an online store specialising in <strong>smartphones, accessories, and gadgets, peripherals, and related technology products</strong>. Our catalogue may include, without limitation:</p>
+                <p><?php echo SITE_NAME; ?> is an online store specialising in <strong>electrical items, agriculture equipment, irrigation &amp; water supply, building &amp; house construction materials, and machinery supplies</strong>, alongside quote-based road construction supply services. Our catalogue may include, without limitation:</p>
                 <ul>
-                    <li>Laptops, desktops, monitors, and related hardware</li>
-                    <li>Mobile accessories and gadgets</li>
-                    <li>Networking devices, storage, and office tech</li>
-                    <li>Other digital and technology products where listed</li>
+                    <li>Electrical items, wiring, lighting, switches, and protection devices</li>
+                    <li>Agriculture tools, sprayers, seeds, fertilizers, and farm equipment</li>
+                    <li>Irrigation systems, water pumps, HDPE/PVC pipes, and storage tanks</li>
+                    <li>Building &amp; house construction materials, tools, and machinery supplies</li>
                 </ul>
                 <p>We are committed to offering authentic products sourced and selected with care. Product availability, brands, and catalogue items may change without prior notice. Product images and descriptions are for illustration; slight variations in packaging, colour, or model revision may occur depending on manufacturer updates.</p>
 
@@ -130,7 +130,7 @@ require_once __DIR__ . '/partials/header.php';
 
                 <h2>12. Warranties and Product Use</h2>
                 <p>Manufacturer warranties apply where available and as stated on the product or packaging. <?php echo STORE_OWNER; ?> does not provide warranties beyond those offered by the manufacturer unless expressly stated in writing.</p>
-                <p><strong>Technology product disclaimer:</strong> Product compatibility, performance, and suitability may vary depending on your devices, software, usage environment, and configuration. You are responsible for reviewing specifications and compatibility details before purchase. We are not liable for issues arising from incompatible hardware, unsupported software, improper installation, or misuse.</p>
+                <p><strong>Technical &amp; application disclaimer:</strong> Product ratings, sizing, compatibility, and suitability depend on your electrical system, water pressure, agricultural conditions, or construction specifications. You are responsible for reviewing technical specifications and consulting a qualified technician or engineer before installation or use. We are not liable for issues arising from improper installation, incorrect sizing, or misuse.</p>
                 <p>Warranty and quality claims do not cover:</p>
                 <ul>
                     <li>Normal wear or consumption of product</li>

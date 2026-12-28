@@ -2,7 +2,7 @@
 /**
  * Shop Page - Browse all products
  */
-$pageTitle = "Shop - ARIGATO.LK";
+$pageTitle = "Shop - SAMRO.LK";
 require_once __DIR__ . '/partials/header.php';
 require_once __DIR__ . '/../dal/ProductDAL.php';
 require_once __DIR__ . '/../dal/CategoryDAL.php';
@@ -47,11 +47,11 @@ try {
         $products = $megaDealDAL->getActiveDealProducts();
         $catInfo = null;
         $isHotDealsView = true;
-        $pageTitle = 'Hot Deals - ARIGATO.LK';
+        $pageTitle = 'Hot Deals - SAMRO.LK';
     } elseif ($searchQuery) {
         $products = $productDAL->search($searchQuery);
         $catInfo = null;
-        $pageTitle = 'Search: ' . htmlspecialchars($searchQuery) . ' - ARIGATO.LK';
+        $pageTitle = 'Search: ' . htmlspecialchars($searchQuery) . ' - SAMRO.LK';
     } elseif ($selectedCategory) {
         $catInfo = $categoryDAL->getBySlug($selectedCategory);
         if ($catInfo) {
@@ -62,14 +62,14 @@ try {
                 $subInfo = $subDAL->getBySlug($selectedSubcategory);
                 if ($subInfo) {
                     $products = $productDAL->getBySubcategory($subInfo['id']);
-                    $pageTitle = htmlspecialchars($subInfo['name']) . ' - ' . htmlspecialchars($catInfo['name']) . ' - ARIGATO.LK';
+                    $pageTitle = htmlspecialchars($subInfo['name']) . ' - ' . htmlspecialchars($catInfo['name']) . ' - SAMRO.LK';
                 } else {
                     $products = $productDAL->getByCategory($catInfo['id']);
-                    $pageTitle = htmlspecialchars($catInfo['name']) . ' - ARIGATO.LK';
+                    $pageTitle = htmlspecialchars($catInfo['name']) . ' - SAMRO.LK';
                 }
             } else {
                 $products = $productDAL->getByCategory($catInfo['id']);
-                $pageTitle = htmlspecialchars($catInfo['name']) . ' - ARIGATO.LK';
+                $pageTitle = htmlspecialchars($catInfo['name']) . ' - SAMRO.LK';
             }
         } else {
             $products = $productDAL->getActive();
@@ -78,7 +78,7 @@ try {
         $products = $productDAL->getActive();
         $catInfo = null;
         if ($viewAllProducts) {
-            $pageTitle = 'All Products - ARIGATO.LK';
+            $pageTitle = 'All Products - SAMRO.LK';
         }
     }
 } catch (Exception $e) {

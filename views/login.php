@@ -1,9 +1,9 @@
 <?php
-$pageTitle = "Login - ARIGATO.LK";
+$pageTitle = "Login - SAMRO.LK";
 require_once __DIR__ . '/../config/app.php';
 require_once __DIR__ . '/../helpers/sms.php';
 
-$pagePreloadImages = [asset_image_url('assets/images/login-couple.png')];
+$pagePreloadImages = [asset_image_url('assets/images/samro-login-side.jpg')];
 require_once __DIR__ . '/partials/header.php';
 
 $otpLoginEnabled = false; // Temporarily disabled in view. Uncomment line below to re-enable.
@@ -23,7 +23,7 @@ unset($_SESSION['login_error'], $_SESSION['login_email']);
             <!-- Left: Login Form -->
             <div class="login-form-container">
                 <h1>Welcome Back!</h1>
-                <p class="login-subtitle">Login to your ARIGATO.LK account</p>
+                <p class="login-subtitle">Login to your SAMRO.LK account</p>
 
                 <?php if ($loginError): ?>
                     <div class="alert alert-error login-inline-alert login-flash-alert" id="loginFlashAlert" role="alert">
@@ -157,8 +157,8 @@ unset($_SESSION['login_error'], $_SESSION['login_email']);
 
             <!-- Right: Branding Panel -->
             <div class="login-brand-panel">
-                <?php echo render_asset_image('assets/images/login-couple.png', [
-                    'alt' => 'Style That Defines You',
+                <?php echo render_asset_image('assets/images/samro-login-side.jpg', [
+                    'alt' => 'SAMRO.LK Electrical, Agriculture, Construction & Machinery Supplies',
                     'class' => 'brand-panel-img',
                     'fetchpriority' => 'high',
                     'loading' => 'eager',

@@ -1,6 +1,6 @@
 <?php
 /**
- * ARIGATO.LK — invoice settings, HTML preview, PDF generation, and email delivery.
+ * SAMRO.LK — invoice settings, HTML preview, PDF generation, and email delivery.
  */
 
 require_once __DIR__ . '/../dal/SiteSettingsDAL.php';
@@ -11,7 +11,7 @@ function lumak_invoice_log(string $message): void
     $dir = lumak_invoice_storage_dir();
     $line = date('Y-m-d H:i:s') . ' ' . $message . PHP_EOL;
     @file_put_contents($dir . '/invoice.log', $line, FILE_APPEND | LOCK_EX);
-    error_log('ARIGATO.LK invoice: ' . $message);
+    error_log('SAMRO.LK invoice: ' . $message);
 }
 
 function lumak_invoice_load_fpdf(): void
@@ -39,10 +39,10 @@ function lumak_invoice_defaults(): array
         'auto_send_paid' => '1',
         'invoice_title' => 'TAX INVOICE',
         'invoice_prefix' => 'INV',
-        'accent_color' => '#C48A0A',
-        'secondary_color' => '#D4A017',
-        'company_name' => defined('ADMIN_BRAND') ? ADMIN_BRAND : 'ARIGATO.LK',
-        'company_tagline' => 'Quality Products & Reliable Delivery',
+        'accent_color' => '#1B5E20',
+        'secondary_color' => '#E0A810',
+        'company_name' => defined('ADMIN_BRAND') ? ADMIN_BRAND : 'SAMRO.LK',
+        'company_tagline' => 'Electrical, Agriculture, Construction & Machinery Supplies',
         'company_address' => defined('STORE_LOCATION') ? STORE_LOCATION : '',
         'company_phone' => defined('STORE_PHONE_1') ? STORE_PHONE_1 : '',
         'company_email' => defined('STORE_EMAIL') ? STORE_EMAIL : '',
@@ -50,10 +50,10 @@ function lumak_invoice_defaults(): array
         'show_logo' => '1',
         'tax_label' => 'Tax',
         'tax_rate' => '0',
-        'footer_note' => 'Thank you for shopping with ARIGATO.LK!',
+        'footer_note' => 'Thank you for shopping with SAMRO.LK!',
         'payment_note' => 'Please retain this invoice for your records. For payment queries, contact us using the details above.',
         'terms_text' => 'All sales are final unless otherwise stated. Delivery timelines may vary for international orders.',
-        'email_subject' => 'Your Invoice #{invoice_number} - ARIGATO.LK',
+        'email_subject' => 'Your Invoice #{invoice_number} - SAMRO.LK',
         'email_message' => 'Hi {customer_name}, thank you for your order #{order_number}. Please find your invoice attached as a PDF.',
         'paid_seal_position' => 'over_totals',
         'paid_seal_offset_x' => '0',

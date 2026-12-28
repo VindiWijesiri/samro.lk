@@ -7,7 +7,7 @@
 class Database {
     private $host = "127.0.0.1";
     private $port = "3306";
-    private $db_name = "arigato_db";
+    private $db_name = "samro_db";
     private $username = "root";
     private $password = "";
     private $conn;

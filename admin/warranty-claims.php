@@ -361,7 +361,7 @@ function warranty_claim_is_video(?string $path): bool
                 </div>
 
                 <div class="admin-footer">
-                    <p>&copy; <?php echo date('Y'); ?> ARIGATO.LK. All rights reserved.</p>
+                    <p>&copy; <?php echo date('Y'); ?> SAMRO.LK. All rights reserved.</p>
                 </div>
             </div>
         </main>

@@ -1,7 +1,7 @@
 <?php
-$pageTitle = "Forgot Password - ARIGATO.LK";
+$pageTitle = "Forgot Password - SAMRO.LK";
 require_once __DIR__ . '/../config/app.php';
-$pagePreloadImages = [asset_image_url('assets/images/login-couple3.png')];
+$pagePreloadImages = [asset_image_url('assets/images/samro-reset-side.jpg')];
 require_once __DIR__ . '/partials/header.php';
 
 // Get flash messages
@@ -67,8 +67,8 @@ unset($_SESSION['fp_error'], $_SESSION['fp_success'], $_SESSION['fp_email']);
 
             <!-- Right: Branding Panel -->
             <div class="login-brand-panel">
-                <?php echo render_asset_image('assets/images/login-couple3.png', [
-                    'alt' => 'Style That Defines You',
+                <?php echo render_asset_image('assets/images/samro-reset-side.jpg', [
+                    'alt' => 'SAMRO.LK Electrical Items & Hardware',
                     'class' => 'brand-panel-img',
                     'fetchpriority' => 'high',
                     'loading' => 'eager',

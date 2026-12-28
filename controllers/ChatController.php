@@ -69,7 +69,7 @@ function startConversation() {
         $convId = $chatDAL->createConversation($userId);
         
         // Add welcome message
-        $welcomeMsg = "Hi! I'm your ARIGATO.LK assistant. I can help you find mobiles, accessories, check orders, or answer questions. How can I help you today?";
+        $welcomeMsg = "Hi! I'm your SAMRO.LK assistant. I can help you find electrical items, agriculture & irrigation supplies, water & building construction materials, machinery supplies, road construction quotes, or track your order. How can I help you today?";
         $chatDAL->addMessage($convId, 'bot', $welcomeMsg);
         
         $messages = $chatDAL->getMessages($convId);
@@ -305,7 +305,7 @@ function generateBotResponse($message, $chatDAL, $conversationId) {
         $response['last_id'] = $msgId;
         
     } elseif (containsAny($msgLower, ['hello', 'hi', 'hey', 'good morning', 'good evening'])) {
-        $response['message'] = "Hello! Welcome to ARIGATO.LK. I can help you find mobiles, accessories, check orders, or answer any questions. What are you looking for?";
+        $response['message'] = "Hello! Welcome to SAMRO.LK. I can help you find electrical items, agriculture & irrigation gear, water & building supplies, machinery parts, or road construction quote inquiries. What are you looking for?";
         $response['quick_replies'] = ['Browse Products', 'Track Order', 'Contact Human'];
         $msgId = $chatDAL->addMessage($conversationId, 'bot', $response['message'], 'quick_replies', ['quick_replies' => $response['quick_replies']]);
         $response['last_id'] = $msgId;

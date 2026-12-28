@@ -241,7 +241,7 @@ $restOfWorldFee = $shippingConfig['rest_of_world'];
                 </form>
 
                 <div class="admin-footer" style="margin-top:40px;">
-                    <p>&copy; 2026 ARIGATO.LK. All rights reserved.</p>
+                    <p>&copy; 2026 SAMRO.LK. All rights reserved.</p>
                 </div>
             </div>
         </main>

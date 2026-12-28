@@ -1,5 +1,5 @@
 <?php
-$pageTitle = "My Profile - ARIGATO.LK";
+$pageTitle = "My Profile - SAMRO.LK";
 require_once __DIR__ . '/../config/app.php';
 
 // Redirect if not logged in - BEFORE any output

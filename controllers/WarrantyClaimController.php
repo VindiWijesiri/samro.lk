@@ -155,7 +155,7 @@ try {
     ]);
     exit;
 } catch (Throwable $e) {
-    error_log('ARIGATO warranty claim error: ' . $e->getMessage());
+    error_log('SAMRO warranty claim error: ' . $e->getMessage());
     http_response_code(500);
     echo json_encode(['success' => false, 'message' => 'We could not submit your claim right now. Please try again or contact support.']);
     exit;

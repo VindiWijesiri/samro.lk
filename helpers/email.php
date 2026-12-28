@@ -1,6 +1,6 @@
 <?php
 /**
- * ARIGATO.LK — shared HTML email templates and send helper.
+ * SAMRO.LK — shared HTML email templates and send helper.
  */
 
 require_once __DIR__ . '/../config/mail.php';
@@ -13,7 +13,7 @@ function lumak_email_brand_name(): string
     if (defined('ADMIN_BRAND')) {
         return ADMIN_BRAND;
     }
-    return (defined('SITE_NAME') ? SITE_NAME : 'ARIGATO.LK') . ' Store';
+    return (defined('SITE_NAME') ? SITE_NAME : 'SAMRO.LK') . ' Store';
 }
 
 function lumak_email_logo_url(): string
@@ -94,7 +94,7 @@ function lumak_send_html_mail(string $toEmail, ?string $toName, string $subject,
         $mail->send();
         return true;
     } catch (\Throwable $e) {
-        error_log('ARIGATO.LK mail error: ' . $e->getMessage());
+        error_log('SAMRO.LK mail error: ' . $e->getMessage());
         return false;
     }
 }
@@ -136,7 +136,7 @@ function lumak_send_mail_with_attachment(
             }
         }
     } elseif (empty($fileCandidates)) {
-        error_log('ARIGATO.LK mail attachment error: no valid PDF file or data for ' . $safeName);
+        error_log('SAMRO.LK mail attachment error: no valid PDF file or data for ' . $safeName);
         return false;
     }
 
@@ -184,7 +184,7 @@ function lumak_send_mail_with_attachment(
             if (!empty($mail->ErrorInfo)) {
                 $detail .= ' | ' . $mail->ErrorInfo;
             }
-            error_log('ARIGATO.LK mail attachment error (' . $strategy['type'] . '): ' . $detail);
+            error_log('SAMRO.LK mail attachment error (' . $strategy['type'] . '): ' . $detail);
         } finally {
             if ($strategy['cleanup'] && $tmpPdfPath !== null && is_file($tmpPdfPath)) {
                 @unlink($tmpPdfPath);
@@ -198,19 +198,19 @@ function lumak_send_mail_with_attachment(
 function lumak_email_button(string $url, string $label): string
 {
     return '<table width="100%" cellpadding="0" cellspacing="0" role="presentation"><tr><td align="center" style="padding:18px 0 6px;">'
-        . '<a href="' . htmlspecialchars($url) . '" style="display:inline-block;padding:14px 32px;background:#E0A810;color:#1a1a1a;text-decoration:none;border-radius:999px;font-size:14px;font-weight:700;">'
+        . '<a href="' . htmlspecialchars($url) . '" style="display:inline-block;padding:14px 32px;background:#1B5E20;color:#ffffff;text-decoration:none;border-radius:999px;font-size:14px;font-weight:700;">'
         . htmlspecialchars($label) . '</a></td></tr></table>';
 }
 
 function lumak_email_info_box(array $rows): string
 {
-    $html = '<table width="100%" cellpadding="0" cellspacing="0" role="presentation" style="background:#FFF8E6;border:1px solid #F5E6B8;border-radius:12px;margin:18px 0;">';
+    $html = '<table width="100%" cellpadding="0" cellspacing="0" role="presentation" style="background:#F4F8F4;border:1px solid #D4E6D6;border-radius:12px;margin:18px 0;">';
     foreach ($rows as $row) {
         $label = htmlspecialchars($row[0] ?? '');
         $value = htmlspecialchars($row[1] ?? '');
-        $color = $row[2] ?? '#D4A017';
-        $html .= '<tr><td style="padding:10px 16px;color:#888;font-size:12px;border-bottom:1px solid #f0e8ff;">' . $label . '</td>'
-            . '<td style="padding:10px 16px;color:' . htmlspecialchars($color) . ';font-size:13px;font-weight:700;text-align:right;border-bottom:1px solid #f0e8ff;">' . $value . '</td></tr>';
+        $color = $row[2] ?? '#1B5E20';
+        $html .= '<tr><td style="padding:10px 16px;color:#666;font-size:12px;border-bottom:1px solid #E4EFE5;">' . $label . '</td>'
+            . '<td style="padding:10px 16px;color:' . htmlspecialchars($color) . ';font-size:13px;font-weight:700;text-align:right;border-bottom:1px solid #E4EFE5;">' . $value . '</td></tr>';
     }
     $html .= '</table>';
     return $html;
@@ -218,16 +218,16 @@ function lumak_email_info_box(array $rows): string
 
 function lumak_email_data_table(array $headers, array $rows): string
 {
-    $html = '<table width="100%" cellpadding="0" cellspacing="0" role="presentation" style="border-collapse:collapse;border:1px solid #F5E6B8;border-radius:12px;overflow:hidden;margin:16px 0;">';
+    $html = '<table width="100%" cellpadding="0" cellspacing="0" role="presentation" style="border-collapse:collapse;border:1px solid #D4E6D6;border-radius:12px;overflow:hidden;margin:16px 0;">';
     $html .= '<tr>';
     foreach ($headers as $header) {
-        $html .= '<th style="padding:11px 12px;background:#FFE8A8;font-size:11px;text-transform:uppercase;letter-spacing:0.04em;color:#D4A017;text-align:left;">' . htmlspecialchars($header) . '</th>';
+        $html .= '<th style="padding:11px 12px;background:#E8F3EA;font-size:11px;text-transform:uppercase;letter-spacing:0.04em;color:#1B5E20;text-align:left;">' . htmlspecialchars($header) . '</th>';
     }
     $html .= '</tr>';
     foreach ($rows as $row) {
         $html .= '<tr>';
         foreach ($row as $cell) {
-            $html .= '<td style="padding:10px 12px;border-top:1px solid #FFE8A8;font-size:13px;color:#333;">' . $cell . '</td>';
+            $html .= '<td style="padding:10px 12px;border-top:1px solid #E8F3EA;font-size:13px;color:#333;">' . $cell . '</td>';
         }
         $html .= '</tr>';
     }
@@ -246,21 +246,21 @@ function lumak_email_wrap(string $subtitle, string $contentHtml): string
     $email = defined('STORE_EMAIL') ? htmlspecialchars(STORE_EMAIL) : '';
 
     return '<!DOCTYPE html><html><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"></head>'
-        . '<body style="margin:0;padding:0;background:#FFF8E6;font-family:Poppins,Arial,sans-serif;color:#333;">'
-        . '<table width="100%" cellpadding="0" cellspacing="0" role="presentation" style="background:#FFF8E6;padding:36px 16px;">'
+        . '<body style="margin:0;padding:0;background:#F4F8F4;font-family:Poppins,Arial,sans-serif;color:#333;">'
+        . '<table width="100%" cellpadding="0" cellspacing="0" role="presentation" style="background:#F4F8F4;padding:36px 16px;">'
         . '<tr><td align="center">'
-        . '<table width="600" cellpadding="0" cellspacing="0" role="presentation" style="max-width:600px;width:100%;background:#ffffff;border-radius:18px;overflow:hidden;box-shadow:0 10px 40px rgba(1,43,127,0.14);">'
-        . '<tr><td style="background:#C48A0A;padding:28px 24px;text-align:center;">'
-        . '<a href="' . $storeUrl . '" style="text-decoration:none;"><img src="' . $logo . '" alt="' . $brand . '" style="max-width:150px;height:auto;display:block;margin:0 auto 12px;"></a>'
-        . '<p style="margin:0;color:rgba(255,255,255,0.92);font-size:13px;font-weight:600;letter-spacing:0.04em;text-transform:uppercase;">' . $subtitleHtml . '</p>'
+        . '<table width="600" cellpadding="0" cellspacing="0" role="presentation" style="max-width:600px;width:100%;background:#ffffff;border-radius:18px;overflow:hidden;box-shadow:0 10px 40px rgba(27,94,32,0.14);">'
+        . '<tr><td style="background:#144A18;padding:28px 24px;text-align:center;">'
+        . '<a href="' . $storeUrl . '" style="text-decoration:none;"><img src="' . $logo . '" alt="' . $brand . '" style="max-width:165px;height:auto;display:block;margin:0 auto 12px;"></a>'
+        . '<p style="margin:0;color:#F0B429;font-size:12px;font-weight:700;letter-spacing:0.08em;text-transform:uppercase;">' . $subtitleHtml . '</p>'
         . '</td></tr>'
         . '<tr><td style="padding:34px 30px 28px;">' . $contentHtml . '</td></tr>'
-        . '<tr><td style="background:#FFF8E6;padding:22px 30px;text-align:center;border-top:1px solid #f0e8ff;">'
-        . '<p style="margin:0 0 6px;font-size:13px;font-weight:700;color:#C48A0A;">' . $brand . '</p>'
-        . '<p style="margin:0 0 4px;font-size:11px;color:#888;">Mobile phones &amp; accessories with islandwide delivery</p>'
-        . ($phone ? '<p style="margin:0 0 4px;font-size:11px;color:#888;">' . $phone . '</p>' : '')
-        . ($email ? '<p style="margin:0 0 8px;font-size:11px;color:#888;"><a href="mailto:' . $email . '" style="color:#E5A91A;text-decoration:none;">' . $email . '</a></p>' : '')
-        . '<p style="margin:8px 0 0;font-size:11px;color:#aaa;">&copy; ' . $year . ' ' . $brand . '. All rights reserved.</p>'
+        . '<tr><td style="background:#F4F8F4;padding:22px 30px;text-align:center;border-top:1px solid #E4EFE5;">'
+        . '<p style="margin:0 0 6px;font-size:13px;font-weight:700;color:#1B5E20;">' . $brand . '</p>'
+        . '<p style="margin:0 0 4px;font-size:11px;color:#666;">Electrical, Agriculture, Irrigation, Water, Building Construction &amp; Machinery Supplies</p>'
+        . ($phone ? '<p style="margin:0 0 4px;font-size:11px;color:#666;">' . $phone . '</p>' : '')
+        . ($email ? '<p style="margin:0 0 8px;font-size:11px;color:#666;"><a href="mailto:' . $email . '" style="color:#1B5E20;text-decoration:none;">' . $email . '</a></p>' : '')
+        . '<p style="margin:8px 0 0;font-size:11px;color:#999;">&copy; ' . $year . ' ' . $brand . '. All rights reserved.</p>'
         . '</td></tr></table></td></tr></table></body></html>';
 }
 
@@ -516,14 +516,14 @@ function lumak_email_new_order_template(
 
 function lumak_email_newsletter_welcome_template(): string
 {
-    $content = '<h2 style="margin:0 0 12px;font-size:22px;color:#C48A0A;">Welcome to ARIGATO.LK!</h2>'
+    $content = '<h2 style="margin:0 0 12px;font-size:22px;color:#1B5E20;">Welcome to SAMRO.LK!</h2>'
         . '<p style="margin:0 0 14px;font-size:14px;line-height:1.7;color:#555;">Thank you for subscribing to our newsletter.</p>'
         . '<p style="margin:0 0 10px;font-size:14px;line-height:1.7;color:#555;">You will receive updates on:</p>'
         . '<ul style="margin:0 0 18px;padding-left:20px;color:#555;font-size:14px;line-height:1.9;">'
-        . '<li>New arrivals and trending tech</li>'
-        . '<li>Exclusive offers and discounts</li>'
-        . '<li>Mobiles, accessories, and gadget picks</li>'
-        . '<li>Store announcements</li></ul>'
+        . '<li>Electrical items, lighting &amp; power equipment</li>'
+        . '<li>Agriculture, irrigation &amp; water supply solutions</li>'
+        . '<li>Building &amp; house construction materials</li>'
+        . '<li>Machinery supplies, spare parts &amp; seasonal offers</li></ul>'
         . lumak_email_button(lumak_email_store_url() . 'shop.php', 'Browse the Shop');
 
     return lumak_email_wrap('Newsletter', $content);

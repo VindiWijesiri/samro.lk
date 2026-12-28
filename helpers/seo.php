@@ -1,6 +1,6 @@
 <?php
 /**
- * ARIGATO.LK — SEO meta description helpers
+ * SAMRO.LK — SEO meta description helpers
  */
 
 function ezymart_truncate_meta_description(string $text, int $max = 160): string
@@ -18,7 +18,7 @@ function ezymart_truncate_meta_description(string $text, int $max = 160): string
 function ezymart_product_meta_description(string $productName): string
 {
     $name = trim($productName);
-    $domain = defined('STORE_DOMAIN') ? STORE_DOMAIN : 'arigato.lk';
+    $domain = defined('STORE_DOMAIN') ? STORE_DOMAIN : 'www.samro.lk';
 
     $full = sprintf(
         '%s Price in Sri Lanka. Buy %s at the best price in Sri Lanka with islandwide delivery. Shop at %s.',
@@ -40,11 +40,11 @@ function ezymart_product_meta_description(string $productName): string
         return $medium;
     }
 
-    $short = sprintf('%s Price in Sri Lanka. Shop mobiles & tech accessories at %s.', $name, $domain);
+    $short = sprintf('%s Price in Sri Lanka. Electrical, agriculture, construction & machinery supplies at %s.', $name, $domain);
     return ezymart_truncate_meta_description($short, 160);
 }
 
 function ezymart_product_page_title(string $productName): string
 {
-    return trim($productName) . ' Price in Sri Lanka - ARIGATO.LK';
+    return trim($productName) . ' Price in Sri Lanka - SAMRO.LK';
 }

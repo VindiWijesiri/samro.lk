@@ -253,7 +253,7 @@ $inputStyle = "width:100%; padding:11px 14px; border:1.5px solid #e4e8f0; border
                 </div>
 
                 <div class="admin-footer" style="margin-top:40px;">
-                    <p>&copy; 2026 ARIGATO.LK. All rights reserved.</p>
+                    <p>&copy; 2026 SAMRO.LK. All rights reserved.</p>
                 </div>
             </div>
         </main>

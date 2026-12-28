@@ -24,15 +24,33 @@ if (!ob_get_level()) {
     }
 }
 
-// Base URL - adjust if needed
-define('BASE_URL', '/Arigato_Ecommerce/');
-define('SITE_NAME', 'ARIGATO.LK');
-define('ADMIN_BRAND', 'ARIGATO.LK');
-define('STORE_OWNER', 'Arigato Mobile (Pvt) Ltd');
+// Base URL - auto-detect local subfolder vs live root domain (www.samro.lk)
+if (!defined('BASE_URL')) {
+    $__host = strtolower((string)($_SERVER['HTTP_HOST'] ?? ''));
+    $__isLocalHost = $__host === 'localhost'
+        || $__host === '127.0.0.1'
+        || str_starts_with($__host, 'localhost:')
+        || str_starts_with($__host, '127.0.0.1:');
+    $__baseUrl = '/';
+    if ($__isLocalHost) {
+        $__docRoot = str_replace('\\', '/', rtrim((string)($_SERVER['DOCUMENT_ROOT'] ?? ''), '/\\'));
+        $__appRoot = str_replace('\\', '/', dirname(__DIR__));
+        if ($__docRoot !== '' && stripos($__appRoot, $__docRoot) === 0) {
+            $__rel = trim(substr($__appRoot, strlen($__docRoot)), '/');
+            $__baseUrl = $__rel !== '' ? '/' . $__rel . '/' : '/';
+        } else {
+            $__baseUrl = '/samro.lk/';
+        }
+    }
+    define('BASE_URL', $__baseUrl);
+}
+define('SITE_NAME', 'SAMRO.LK');
+define('ADMIN_BRAND', 'SAMRO.LK');
+define('STORE_OWNER', 'Samro International Holding (Pvt) Ltd');
 define('STORE_BUSINESS_REG', '');
-define('STORE_DIRECTOR', 'Mohamed Shifan');
-define('STORE_DIRECTOR_TITLE', 'Owner');
-define('STORE_TAGLINE', 'Mobile & Tech Store');
+define('STORE_DIRECTOR', 'Hetti Arachchige Don Lalith Jayasekara');
+define('STORE_DIRECTOR_TITLE', 'Director');
+define('STORE_TAGLINE', 'Electrical, Agriculture, Construction & Machinery Supplies');
 
 /**
  * Canonical site URL for SMS, emails, and other outbound links.
@@ -63,9 +81,8 @@ function public_site_base_url(): string
         // fall through to domain-based default
     }
 
-    $domain = defined('STORE_DOMAIN') ? STORE_DOMAIN : 'arigato.lk';
-    $path = rtrim(BASE_URL, '/');
-    $base = 'https://' . $domain . $path;
+    $domain = defined('STORE_DOMAIN') ? STORE_DOMAIN : 'www.samro.lk';
+    $base = 'https://' . rtrim($domain, '/');
 
     return $base;
 }
@@ -106,15 +123,17 @@ function absolute_url(string $path = ''): string
 }
 
 // Store contact details
-define('STORE_PHONE_1', '077 899 8990');
-define('STORE_PHONE_2', '071 489 9899');
-define('STORE_EMAIL', 'info@arigato.lk');
-define('STORE_DOMAIN', 'arigato.lk');
-define('STORE_LOCATION', '779/3, Pannipitiya Road, Pelawatta, Battaramulla');
-define('STORE_WHATSAPP', '94778998990');
+define('STORE_PHONE_1', '071 279 4578');
+define('STORE_PHONE_2', '034 315 5222');
+define('STORE_PHONE_3', '076 763 0642');
+define('STORE_EMAIL', 'info.samrogroup@gmail.com');
+define('STORE_EMAIL_2', 'lalithdjayasekara@gmail.com');
+define('STORE_DOMAIN', 'www.samro.lk');
+define('STORE_LOCATION', '192/1, Neboda Road, Mathugama');
+define('STORE_WHATSAPP', '94712794578');
 
-// Map — Pelawatta, Battaramulla, Sri Lanka
-define('STORE_MAP_URL', 'https://www.google.com/maps/search/?api=1&query=779%2F3+Pannipitiya+Road+Pelawatta+Battaramulla');
+// Map — 192/1, Neboda Road, Mathugama, Sri Lanka
+define('STORE_MAP_URL', 'https://www.google.com/maps/search/?api=1&query=192%2F1+Neboda+Road+Mathugama+Sri+Lanka');
 define('STORE_MAP_LAT', 0);
 define('STORE_MAP_LNG', 0);
 define('STORE_MAP_ZOOM', 16);
@@ -240,11 +259,11 @@ if (!function_exists('render_store_phone_numbers')) {
     }
 }
 
-// Social media profiles
-define('STORE_FACEBOOK_URL', 'https://www.facebook.com/share/1bRem2jefn/');
-define('STORE_INSTAGRAM_URL', 'https://www.instagram.com/arigatomobile?igsh=Yjk1ZjBweHB0bXM1');
-define('STORE_TIKTOK_URL', 'https://www.tiktok.com/@arigato.mobile?_r=1&_t=ZS-98GeJmdypSn');
-define('STORE_WHATSAPP_URL', 'https://wa.me/qr/X3N7Q4CNOAYDF1');
+// Social media profiles (TODO: replace '#' with your real SAMRO.LK social profile URLs)
+define('STORE_FACEBOOK_URL', '#');
+define('STORE_INSTAGRAM_URL', '#');
+define('STORE_TIKTOK_URL', '#');
+define('STORE_WHATSAPP_URL', 'https://wa.me/94712794578');
 
 // Currency (base prices in DB are LKR)
 require_once __DIR__ . '/currency.php';

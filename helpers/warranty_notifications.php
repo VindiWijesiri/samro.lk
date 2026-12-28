@@ -18,7 +18,7 @@ function ezymart_warranty_admin_email(): string
     } catch (Throwable $e) {
     }
 
-    return defined('STORE_EMAIL') ? STORE_EMAIL : 'info@arigato.lk';
+    return defined('STORE_EMAIL') ? STORE_EMAIL : 'info.samrogroup@gmail.com';
 }
 
 function ezymart_warranty_email_admin_template(array $data): string

@@ -140,7 +140,7 @@ def main() -> None:
         else:
             results.append(line)
 
-    print("\nARIGATO.LK - WebP conversion complete\n")
+    print("\nSAMRO.LK - WebP conversion complete\n")
     print(f"Converted/reported: {len(results)} file(s)")
     print(f"Already up to date: {skipped_up_to_date}")
     if removed:

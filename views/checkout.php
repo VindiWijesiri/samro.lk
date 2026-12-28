@@ -1,5 +1,5 @@
 <?php
-$pageTitle = "Checkout - ARIGATO.LK";
+$pageTitle = "Checkout - SAMRO.LK";
 require_once __DIR__ . '/../config/app.php';
 require_once __DIR__ . '/../dal/CartDAL.php';
 require_once __DIR__ . '/../dal/CouponDAL.php';
@@ -159,7 +159,7 @@ $slLocationsJson = json_encode(ezymart_sl_locations_for_js(), JSON_UNESCAPED_UNI
 .checkout-total-row.grand-total span { font-size: 15px; font-weight: 600; color: var(--purple-dark, #D4A017); }
 .checkout-total-row.grand-total strong { font-size: 20px; font-weight: 800; color: var(--purple-dark, #D4A017); }
 
-.btn-place-order { display: flex; align-items: center; justify-content: center; gap: 10px; width: 100%; padding: 16px; background: #D49A0A; color: #1a1a1a; border: none; border-radius: 10px; font-size: 15px; font-weight: 600; cursor: pointer; margin-top: 18px; font-family: 'Poppins', sans-serif; transition: all 0.3s; }
+.btn-place-order { display: flex; align-items: center; justify-content: center; gap: 10px; width: 100%; padding: 16px; background: #1B5E20; color: #ffffff; border: none; border-radius: 10px; font-size: 15px; font-weight: 600; cursor: pointer; margin-top: 18px; font-family: 'Poppins', sans-serif; transition: all 0.3s; }
 .btn-place-order:hover { background: #D4A017; box-shadow: 0 6px 20px rgba(229, 169, 26, 0.25); transform: translateY(-1px); }
 .btn-place-order i { background: rgba(255,255,255,0.15); padding: 5px 8px; border-radius: 6px; }
 

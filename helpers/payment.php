@@ -1,6 +1,6 @@
 <?php
 /**
- * ARIGATO.LK — payment gateway settings (admin-configurable).
+ * SAMRO.LK — payment gateway settings (admin-configurable).
  */
 
 require_once __DIR__ . '/../dal/SiteSettingsDAL.php';

@@ -1,5 +1,5 @@
 <?php
-$pageTitle = "FAQ - ARIGATO.LK";
+$pageTitle = "FAQ - SAMRO.LK";
 require_once __DIR__ . '/partials/header.php';
 ?>
 
@@ -10,21 +10,21 @@ require_once __DIR__ . '/partials/header.php';
             <p class="page-updated">Last updated: July 2026 &bull; <?php echo SITE_NAME; ?></p>
 
             <div class="page-body">
-                <p>Quick answers about shopping mobiles, accessories, and tech products at <?php echo SITE_NAME; ?>, operated by <?php echo STORE_OWNER; ?>. For anything not covered here, <a href="<?php echo BASE_URL; ?>contact.php">contact our team</a> - we're happy to help.</p>
+                <p>Quick answers about shopping electrical items, agriculture equipment, irrigation &amp; water supply, building &amp; house construction materials, machinery supplies, and requesting road construction quotes at <?php echo SITE_NAME; ?>, operated by <?php echo STORE_OWNER; ?>. For anything not covered here, <a href="<?php echo BASE_URL; ?>contact.php">contact our team</a> - we're happy to help.</p>
 
                 <h2>About <?php echo SITE_NAME; ?></h2>
                 <div class="faq-list">
                     <details class="faq-item" open>
                         <summary>What is <?php echo SITE_NAME; ?>?</summary>
-                        <p><?php echo SITE_NAME; ?> is an online mobile and tech store based in Battaramulla, Sri Lanka. We offer smartphones, accessories, and gadgets, and related tech products with island wide delivery across Sri Lanka.</p>
+                        <p><?php echo SITE_NAME; ?> is an online industrial and construction supply store in Sri Lanka. We supply electrical items, agriculture equipment, irrigation &amp; water systems, building &amp; house construction materials, and machinery supplies with island-wide delivery — plus project quotes for road construction works.</p>
                     </details>
                     <details class="faq-item">
                         <summary>What products do you sell?</summary>
-                        <p>We stock smartphones, accessories, and gadgets, office tech, peripherals, and other everyday technology products from trusted brands. Browse our full range on the <a href="<?php echo BASE_URL; ?>shop.php">shop page</a>.</p>
+                        <p>We stock electrical items, agriculture tools &amp; equipment, irrigation systems, water supply pumps &amp; pipes, building &amp; house construction supplies, and machinery spare parts &amp; safety gear. Browse our full range on the <a href="<?php echo BASE_URL; ?>shop.php">shop page</a>. For road construction projects, <a href="<?php echo BASE_URL; ?>contact.php?topic=road-construction">request a custom quote</a>.</p>
                     </details>
                     <details class="faq-item">
                         <summary>Are your products 100% original?</summary>
-                        <p>Yes. We are committed to selling genuine, quality-assured tech products. Product descriptions on each item page include full details. If you have questions about a specific product before ordering, <a href="<?php echo BASE_URL; ?>contact.php">contact us</a>.</p>
+                        <p>Yes. We are committed to supplying genuine, quality-assured industrial, electrical, agricultural, construction, and machinery products. Product descriptions on each item page include full details. If you have questions about a specific product before ordering, <a href="<?php echo BASE_URL; ?>contact.php">contact us</a>.</p>
                     </details>
                 </div>
 
@@ -80,7 +80,7 @@ require_once __DIR__ . '/partials/header.php';
                         <p>Free or discounted shipping may be available during promotions or on minimum order values. Any active offers are shown at checkout and on promotional banners on our homepage.</p>
                     </details>
                     <details class="faq-item">
-                        <summary>How are tech products packaged for delivery?</summary>
+                        <summary>How are products packaged for delivery?</summary>
                         <p>All items are packed securely to protect devices, accessories, and fragile components during transit. We use appropriate packaging to help your order arrive safely.</p>
                     </details>
                 </div>

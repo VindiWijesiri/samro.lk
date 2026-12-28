@@ -1,6 +1,6 @@
 <?php
 /**
- * ARIGATO.LK — SMS notifications (Notify.lk + ShoutOUT)
+ * SAMRO.LK — SMS notifications (Notify.lk + ShoutOUT)
  * Notify.lk API: https://developer.notify.lk/api-endpoints/
  * ShoutOUT API: https://api.getshoutout.com/coreservice
  */
@@ -40,7 +40,7 @@ function ezymart_sms_settings(bool $refresh = false): array
         'admin_low_stock' => ($all['sms_admin_low_stock_enabled'] ?? '1') === '1',
         'order_notification_sms' => trim($all['order_notification_sms'] ?? ''),
         'low_stock_sms' => trim($all['low_stock_sms'] ?? ''),
-        'store_name' => trim($all['store_name'] ?? (defined('SITE_NAME') ? SITE_NAME : 'ARIGATO.LK')),
+        'store_name' => trim($all['store_name'] ?? (defined('SITE_NAME') ? SITE_NAME : 'SAMRO.LK')),
     ];
 
     return $cache;
@@ -292,7 +292,7 @@ function ezymart_sms_send(string $to, string $message, ?string $campaign = null)
         ezymart_sms_log($campaign, $destination, $message, true);
         return true;
     } catch (Throwable $e) {
-        error_log('ARIGATO SMS error: ' . $e->getMessage());
+        error_log('SAMRO SMS error: ' . $e->getMessage());
         ezymart_sms_log($campaign, $destination, $message, false, $e->getMessage());
         return false;
     }
@@ -338,7 +338,7 @@ function ezymart_sms_log(?string $campaign, string $recipient, string $message, 
             'error_message' => $error,
         ]);
     } catch (Throwable $e) {
-        error_log('ARIGATO SMS log error: ' . $e->getMessage());
+        error_log('SAMRO SMS log error: ' . $e->getMessage());
     }
 }
 
@@ -438,7 +438,7 @@ function ezymart_sms_notify_invoice(string $phone, string $orderNumber, string $
         return false;
     }
 
-    $store = $settings['store_name'] !== '' ? $settings['store_name'] : 'ARIGATO.LK';
+    $store = $settings['store_name'] !== '' ? $settings['store_name'] : 'SAMRO.LK';
     $message = sprintf(
         '%s: Invoice %s for your order #%s is ready. Download PDF: %s',
         $store,

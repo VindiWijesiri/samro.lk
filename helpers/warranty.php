@@ -1,6 +1,6 @@
 <?php
 /**
- * ARIGATO.LK — product warranty periods, registry, and claim helpers.
+ * SAMRO.LK — product warranty periods, registry, and claim helpers.
  */
 
 require_once __DIR__ . '/invoice.php';

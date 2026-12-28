@@ -1,11 +1,11 @@
 <?php
-$pageTitle = "About Us - ARIGATO.LK";
+$pageTitle = "About Us - SAMRO.LK";
 require_once __DIR__ . '/partials/header.php';
 
 $aboutBannerUrl = null;
 $aboutBannerRoot = dirname(__DIR__);
 foreach (['webp', 'jpg', 'jpeg', 'png'] as $ext) {
-    $candidate = 'assets/images/about/ezymart-about-banner.' . $ext;
+    $candidate = 'assets/images/about/samro-about-banner.' . $ext;
     if (is_file($aboutBannerRoot . '/' . $candidate)) {
         $aboutBannerUrl = asset_image_url($candidate);
         break;
@@ -14,11 +14,11 @@ foreach (['webp', 'jpg', 'jpeg', 'png'] as $ext) {
 ?>
 
 <style>
-/* ===== ARIGATO.LK About Page ===== */
+/* ===== SAMRO.LK About Page ===== */
 .lumak-about-hero {
     position: relative;
     padding: clamp(56px, 10vw, 88px) 0 clamp(110px, 15vw, 140px);
-    background: #C48A0A;
+    background: #1B5E20;
     overflow: hidden;
     text-align: center;
     color: #fff;
@@ -27,7 +27,7 @@ foreach (['webp', 'jpg', 'jpeg', 'png'] as $ext) {
     align-items: center;
 }
 .lumak-about-hero.has-banner {
-    background: #8A6508;
+    background: #0E3511;
 }
 .lumak-about-hero-bg {
     position: absolute;
@@ -46,8 +46,8 @@ foreach (['webp', 'jpg', 'jpeg', 'png'] as $ext) {
     inset: 0;
     z-index: 1;
     background:
-        linear-gradient(180deg, rgba(138, 101, 8, 0.55) 0%, rgba(196, 138, 10, 0.72) 52%, rgba(110, 80, 6, 0.88) 100%),
-        linear-gradient(90deg, rgba(138, 101, 8, 0.35) 0%, transparent 35%, transparent 65%, rgba(138, 101, 8, 0.35) 100%);
+        linear-gradient(180deg, rgba(14, 53, 17, 0.55) 0%, rgba(27, 94, 32, 0.72) 52%, rgba(10, 40, 13, 0.88) 100%),
+        linear-gradient(90deg, rgba(14, 53, 17, 0.35) 0%, transparent 35%, transparent 65%, rgba(14, 53, 17, 0.35) 100%);
     pointer-events: none;
 }
 .lumak-about-hero .container {
@@ -110,7 +110,7 @@ foreach (['webp', 'jpg', 'jpeg', 'png'] as $ext) {
     letter-spacing: -0.02em;
 }
 .lumak-about-hero h1 span {
-    background: #FFF3D6;
+    background: #E8F3EA;
     -webkit-background-clip: text;
     -webkit-text-fill-color: transparent;
     background-clip: text;
@@ -147,14 +147,14 @@ foreach (['webp', 'jpg', 'jpeg', 'png'] as $ext) {
     z-index: 2;
     background: #fff;
     border-radius: 18px;
-    border: 1px solid #ebe0ff;
-    box-shadow: 0 16px 48px rgba(250, 188, 39, 0.12);
+    border: 1px solid #D4E6D6;
+    box-shadow: 0 16px 48px rgba(27, 94, 32, 0.12);
     overflow: hidden;
 }
 .lumak-about-stat {
     text-align: center;
     padding: clamp(18px, 3vw, 26px) 12px;
-    border-right: 1px solid #FFE8A8;
+    border-right: 1px solid #D8EAD9;
 }
 .lumak-about-stat:last-child { border-right: none; }
 .lumak-about-stat strong {
@@ -175,7 +175,7 @@ foreach (['webp', 'jpg', 'jpeg', 'png'] as $ext) {
 
 .lumak-about-body {
     padding: clamp(48px, 7vw, 72px) 0 clamp(56px, 8vw, 80px);
-    background: #FFF8E6;
+    background: #F4F8F4;
 }
 
 .lumak-about-story {
@@ -191,8 +191,8 @@ foreach (['webp', 'jpg', 'jpeg', 'png'] as $ext) {
 .lumak-about-story-frame {
     border-radius: 24px;
     overflow: hidden;
-    border: 1px solid #ebe0ff;
-    box-shadow: 0 20px 50px rgba(250, 188, 39, 0.12);
+    border: 1px solid #D4E6D6;
+    box-shadow: 0 20px 50px rgba(27, 94, 32, 0.12);
     line-height: 0;
     background: #fff;
 }
@@ -213,7 +213,7 @@ foreach (['webp', 'jpg', 'jpeg', 'png'] as $ext) {
     border-radius: 14px;
     font-size: 12px;
     font-weight: 700;
-    box-shadow: 0 8px 24px rgba(250, 188, 39, 0.35);
+    box-shadow: 0 8px 24px rgba(27, 94, 32, 0.35);
     display: flex;
     align-items: center;
     gap: 8px;
@@ -256,8 +256,8 @@ foreach (['webp', 'jpg', 'jpeg', 'png'] as $ext) {
     grid-template-columns: minmax(260px, 38%) minmax(0, 1fr);
     background: #fff;
     border-radius: 18px;
-    border: 1px solid #FFF3D6;
-    box-shadow: 0 16px 48px rgba(196, 138, 10, 0.08);
+    border: 1px solid #E8F3EA;
+    box-shadow: 0 16px 48px rgba(27, 94, 32, 0.08);
     overflow: hidden;
     min-height: 400px;
 }
@@ -280,7 +280,7 @@ foreach (['webp', 'jpg', 'jpeg', 'png'] as $ext) {
     background:
         radial-gradient(circle at 18% 22%, rgba(255, 255, 255, 0.14) 0%, transparent 42%),
         radial-gradient(circle at 82% 78%, rgba(212, 175, 55, 0.16) 0%, transparent 38%),
-        #C48A0A;
+        #1B5E20;
     color: #fff;
     text-align: center;
 }
@@ -349,7 +349,7 @@ foreach (['webp', 'jpg', 'jpeg', 'png'] as $ext) {
     text-transform: uppercase;
 }
 .ez-director-visual-badge i {
-    color: var(--arigato-gold, #D4AF37);
+    color: var(--SAMRO-gold, #D4AF37);
 }
 .ez-director-visual-name {
     font-size: clamp(1rem, 2vw, 1.15rem);
@@ -451,7 +451,7 @@ foreach (['webp', 'jpg', 'jpeg', 'png'] as $ext) {
 }
 .lumak-about-pillar {
     background: #fff;
-    border: 1px solid #ebe0ff;
+    border: 1px solid #D4E6D6;
     border-radius: 18px;
     padding: 28px 24px;
     text-align: center;
@@ -459,8 +459,8 @@ foreach (['webp', 'jpg', 'jpeg', 'png'] as $ext) {
 }
 .lumak-about-pillar:hover {
     transform: translateY(-4px);
-    border-color: #d4c0ff;
-    box-shadow: 0 14px 36px rgba(250, 188, 39, 0.1);
+    border-color: #A8CCA9;
+    box-shadow: 0 14px 36px rgba(27, 94, 32, 0.1);
 }
 .lumak-about-pillar-icon {
     width: 52px;
@@ -473,7 +473,7 @@ foreach (['webp', 'jpg', 'jpeg', 'png'] as $ext) {
     align-items: center;
     justify-content: center;
     font-size: 20px;
-    box-shadow: 0 8px 20px rgba(250, 188, 39, 0.28);
+    box-shadow: 0 8px 20px rgba(27, 94, 32, 0.28);
 }
 .lumak-about-pillar h3 {
     font-size: 16px;
@@ -517,18 +517,18 @@ foreach (['webp', 'jpg', 'jpeg', 'png'] as $ext) {
     gap: 16px;
     align-items: flex-start;
     background: #fff;
-    border: 1px solid #ebe0ff;
+    border: 1px solid #D4E6D6;
     border-radius: 16px;
     padding: 22px 20px;
     transition: border-color 0.2s;
 }
-.lumak-about-value:hover { border-color: #d4c0ff; }
+.lumak-about-value:hover { border-color: #A8CCA9; }
 .lumak-about-value > i {
     width: 44px;
     height: 44px;
     flex-shrink: 0;
     border-radius: 12px;
-    background: #FFE8A8;
+    background: #D8EAD9;
     color: #E0A810;
     display: flex;
     align-items: center;
@@ -560,7 +560,7 @@ foreach (['webp', 'jpg', 'jpeg', 'png'] as $ext) {
     gap: 12px;
     padding: 16px 18px;
     background: #fff;
-    border: 1px solid #ebe0ff;
+    border: 1px solid #D4E6D6;
     border-radius: 14px;
     text-decoration: none;
     color: inherit;
@@ -576,7 +576,7 @@ foreach (['webp', 'jpg', 'jpeg', 'png'] as $ext) {
     width: 40px;
     height: 40px;
     border-radius: 10px;
-    background: #FFF3D6;
+    background: #E8F3EA;
     color: #E0A810;
     display: flex;
     align-items: center;
@@ -603,7 +603,7 @@ foreach (['webp', 'jpg', 'jpeg', 'png'] as $ext) {
     gap: 14px;
     padding: 20px;
     background: #fff;
-    border: 1px solid #ebe0ff;
+    border: 1px solid #D4E6D6;
     border-radius: 14px;
 }
 .lumak-about-contact-item > i {
@@ -684,7 +684,7 @@ foreach (['webp', 'jpg', 'jpeg', 'png'] as $ext) {
 .lumak-about-cta-btn.primary:hover {
     transform: translateY(-2px);
     box-shadow: 0 10px 28px rgba(0,0,0,0.15);
-    color: #D4A017;
+    color: #1B5E20;
 }
 .lumak-about-cta-btn.secondary {
     background: rgba(255,255,255,0.12);
@@ -716,7 +716,7 @@ foreach (['webp', 'jpg', 'jpeg', 'png'] as $ext) {
 @media (max-width: 768px) {
     .lumak-about-stats { grid-template-columns: repeat(2, minmax(0, 1fr)); }
     .lumak-about-stat:nth-child(2) { border-right: none; }
-    .lumak-about-stat:nth-child(-n+2) { border-bottom: 1px solid #FFE8A8; }
+    .lumak-about-stat:nth-child(-n+2) { border-bottom: 1px solid #D8EAD9; }
     .lumak-about-values { grid-template-columns: 1fr; }
     .lumak-about-contact-strip { grid-template-columns: 1fr; }
     .lumak-about-collections { grid-template-columns: 1fr; }
@@ -743,15 +743,15 @@ foreach (['webp', 'jpg', 'jpeg', 'png'] as $ext) {
     <div class="lumak-about-hero-overlay" aria-hidden="true"></div>
     <?php endif; ?>
     <div class="lumak-about-hero-hearts" aria-hidden="true">
-        <i class="fas fa-mobile-alt h1"></i>
-        <i class="fas fa-headphones h2"></i>
-        <i class="fas fa-tablet-alt h3"></i>
+        <i class="fas fa-bolt h1"></i>
+        <i class="fas fa-seedling h2"></i>
+        <i class="fas fa-cogs h3"></i>
     </div>
     <div class="container">
         <div class="lumak-about-hero-inner">
-            <span class="lumak-about-hero-badge"><i class="fas fa-mobile-alt"></i> Mobiles &amp; Tech Accessories</span>
+            <span class="lumak-about-hero-badge"><i class="fas fa-tools"></i> Electrical &bull; Agriculture &bull; Construction &bull; Machinery</span>
             <h1>About <span><?php echo SITE_NAME; ?></span></h1>
-            <p class="lumak-about-hero-lead">Sri Lanka's trusted online destination for mobiles, accessories, and everyday tech essentials by <?php echo STORE_OWNER; ?>. Reliable products, island wide delivery, and friendly service from Battaramulla.</p>
+            <p class="lumak-about-hero-lead">Sri Lanka's dependable supply partner for electrical items, agriculture equipment, irrigation &amp; water systems, building &amp; house construction materials, road construction services, and machinery supplies.</p>
         </div>
     </div>
 </header>
@@ -759,9 +759,9 @@ foreach (['webp', 'jpg', 'jpeg', 'png'] as $ext) {
 <!-- Stats -->
 <div class="container">
     <div class="lumak-about-stats">
-        <div class="lumak-about-stat"><strong>100%</strong><span>Original Products</span></div>
-        <div class="lumak-about-stat"><strong>100+</strong><span>Tech Items</span></div>
-        <div class="lumak-about-stat"><strong>24/7</strong><span>Customer Care</span></div>
+        <div class="lumak-about-stat"><strong>6+</strong><span>Core Divisions</span></div>
+        <div class="lumak-about-stat"><strong>100%</strong><span>Quality Assured</span></div>
+        <div class="lumak-about-stat"><strong>B2B &amp; B2C</strong><span>Retail &amp; Projects</span></div>
         <div class="lumak-about-stat"><strong>SL</strong><span>Island Wide Delivery</span></div>
     </div>
 </div>
@@ -773,8 +773,8 @@ foreach (['webp', 'jpg', 'jpeg', 'png'] as $ext) {
         <div class="lumak-about-story">
             <div class="lumak-about-story-visual">
                 <div class="lumak-about-story-frame">
-                    <?php echo render_asset_image('assets/images/about/ezymart-skincare-collection.png', [
-                        'alt' => 'Featured tech collection at ARIGATO.LK',
+                    <?php echo render_asset_image('assets/images/samro-supplies.jpg', [
+                        'alt' => 'Electrical, irrigation, construction and machinery supplies at SAMRO.LK',
                         'loading' => 'lazy',
                         'width' => 800,
                         'height' => 600,
@@ -785,10 +785,10 @@ foreach (['webp', 'jpg', 'jpeg', 'png'] as $ext) {
                 </div>
             </div>
             <div class="lumak-about-story-text">
-                <span class="lumak-about-eyebrow"><i class="fas fa-microchip"></i> Who We Are</span>
-                <h2>Your Trusted Mobile &amp; Tech Store</h2>
-                <p><?php echo SITE_NAME; ?> is an online mobile and technology store operated by <?php echo STORE_OWNER; ?>. We offer a carefully selected range of smartphones, accessories, and gadgets, office tech, and everyday digital essentials at competitive prices.</p>
-                <p>Based at <?php echo STORE_LOCATION; ?>, we serve customers across Sri Lanka with island wide delivery and friendly customer support. Whether you are upgrading your setup, buying accessories, or shopping for reliable tech products, <?php echo SITE_NAME; ?> is here to make your experience simple, safe, and convenient.</p>
+                <span class="lumak-about-eyebrow"><i class="fas fa-hard-hat"></i> Who We Are</span>
+                <h2>Your Trusted Engineering, Farm &amp; Construction Supplier</h2>
+                <p><?php echo SITE_NAME; ?> is an online industrial and hardware supply store operated by <?php echo STORE_OWNER; ?>. We bring together electrical items, agricultural equipment, irrigation &amp; water supply systems, building &amp; house construction materials, and machinery supplies in one convenient platform.</p>
+                <p>For larger civil works and road construction requirements, our dedicated project desk handles custom inquiries and bulk BOQ quotations directly, ensuring timely supply and dependable support across Sri Lanka.</p>
             </div>
         </div>
 
@@ -799,9 +799,9 @@ foreach (['webp', 'jpg', 'jpeg', 'png'] as $ext) {
                     <div class="ez-director-visual-panel" aria-hidden="true">
                         <div class="ez-director-visual-glow"></div>
                         <div class="ez-director-visual-icons">
-                            <i class="fas fa-mobile-alt icon-1"></i>
-                            <i class="fas fa-microchip icon-2"></i>
-                            <i class="fas fa-store icon-3"></i>
+                            <i class="fas fa-bolt icon-1"></i>
+                            <i class="fas fa-cogs icon-2"></i>
+                            <i class="fas fa-seedling icon-3"></i>
                         </div>
                         <div class="ez-director-visual-center">
                             <?php echo render_asset_image('assets/images/logobottom.png', [
@@ -822,9 +822,9 @@ foreach (['webp', 'jpg', 'jpeg', 'png'] as $ext) {
                         <p class="ez-director-meta"><strong><?php echo htmlspecialchars(STORE_DIRECTOR_TITLE); ?></strong> · <?php echo htmlspecialchars(STORE_OWNER); ?></p>
                     </div>
                     <blockquote>
-                        <p><?php echo SITE_NAME; ?> was established to bring quality mobiles, accessories, and convenient online shopping to customers across Sri Lanka. We are committed to offering reliable service, fair prices, and products you can trust.</p>
-                        <p>Every order is handled with care — from secure packaging to timely island wide delivery. We believe in building lasting relationships with our customers through honesty, quality, and excellent support.</p>
-                        <p>Thank you for choosing <?php echo SITE_NAME; ?>. We look forward to serving you!</p>
+                        <p><?php echo SITE_NAME; ?> was built to make sourcing dependable electrical, agricultural, irrigation, water supply, construction, and machinery supplies effortless for homes, farms, contractors, and industries across Sri Lanka.</p>
+                        <p>Every order and project inquiry is handled with technical care — from product quality and fair pricing to reliable island-wide dispatch. We value long-term partnerships built on trust and delivery performance.</p>
+                        <p>Thank you for choosing <?php echo SITE_NAME; ?>. We look forward to supporting your next build, harvest, or industrial project!</p>
                     </blockquote>
                     <div class="ez-director-footer">
                         <div class="ez-director-footer-text">
@@ -846,68 +846,68 @@ foreach (['webp', 'jpg', 'jpeg', 'png'] as $ext) {
             <div class="lumak-about-pillar">
                 <div class="lumak-about-pillar-icon"><i class="fas fa-bullseye"></i></div>
                 <h3>Our Mission</h3>
-                <p>To deliver reliable mobiles, accessories, and tech essentials at fair prices with island wide delivery and excellent customer care across Sri Lanka.</p>
+                <p>To supply durable electrical, agricultural, construction, irrigation, water, and machinery products at fair prices with reliable delivery across Sri Lanka.</p>
             </div>
             <div class="lumak-about-pillar">
                 <div class="lumak-about-pillar-icon"><i class="fas fa-eye"></i></div>
                 <h3>Our Vision</h3>
-                <p>To become Sri Lanka's most trusted online mobile and technology destination, built on reliability, quality, and customer satisfaction.</p>
+                <p>To become Sri Lanka's most trusted one-stop online and project supply platform for engineering, agriculture, and infrastructure development.</p>
             </div>
             <div class="lumak-about-pillar">
-                <div class="lumak-about-pillar-icon"><i class="fas fa-hand-holding-heart"></i></div>
+                <div class="lumak-about-pillar-icon"><i class="fas fa-handshake"></i></div>
                 <h3>Our Promise</h3>
-                <p>Every tech order is packed with care, shipped securely, and backed by friendly support. Your confidence in every product is our priority at <?php echo SITE_NAME; ?>.</p>
+                <p>Honest pricing, genuine materials, and responsive support for every retail customer, farmer, builder, and road construction contractor at <?php echo SITE_NAME; ?>.</p>
             </div>
         </div>
 
         <!-- Values -->
         <div class="lumak-about-section-head">
             <h2>What We Stand For</h2>
-            <p>The values behind every product, every package, and every customer conversation at <?php echo SITE_NAME; ?>.</p>
+            <p>The values behind every supply order, every project quotation, and every customer conversation at <?php echo SITE_NAME; ?>.</p>
         </div>
         <div class="lumak-about-values">
             <div class="lumak-about-value">
                 <i class="fas fa-certificate"></i>
                 <div>
-                    <h4>100% Original</h4>
-                    <p>Only reliable mobiles, accessories, and tech products sourced so you can shop with confidence.</p>
+                    <h4>Quality Assured</h4>
+                    <p>Durable electrical, agricultural, construction, and machinery products vetted for real-world Sri Lankan conditions.</p>
                 </div>
             </div>
             <div class="lumak-about-value">
-                <i class="fas fa-spa"></i>
+                <i class="fas fa-road"></i>
                 <div>
-                    <h4>Practical Selection</h4>
-                    <p>Products chosen for everyday performance, compatibility, and value across home, office, and personal use.</p>
+                    <h4>Project &amp; Retail Ready</h4>
+                    <p>Order irrigation, water, building, house, electrical, and machinery items online — or request custom road construction quotes.</p>
                 </div>
             </div>
             <div class="lumak-about-value">
                 <i class="fas fa-truck"></i>
                 <div>
                     <h4>Island Wide Delivery</h4>
-                    <p>Secure checkout, careful packaging, and reliable shipping to your doorstep anywhere in Sri Lanka.</p>
+                    <p>Secure checkout, safe packaging, and dependable transport to your home, farm, factory, or construction site.</p>
                 </div>
             </div>
             <div class="lumak-about-value">
                 <i class="fas fa-headset"></i>
                 <div>
                     <h4>Customer First</h4>
-                    <p>We listen, we care, and we support you before and after every order at <?php echo SITE_NAME; ?>.</p>
+                    <p>Practical product guidance and responsive support before and after every order at <?php echo SITE_NAME; ?>.</p>
                 </div>
             </div>
         </div>
 
         <!-- Collections -->
         <div class="lumak-about-section-head">
-            <h2>Our Tech Categories</h2>
-            <p>Explore mobile and technology categories available at <?php echo SITE_NAME; ?>.</p>
+            <h2>Our Supply Divisions</h2>
+            <p>Explore online product categories and project services available at <?php echo SITE_NAME; ?>.</p>
         </div>
         <div class="lumak-about-collections">
-            <a href="<?php echo BASE_URL; ?>shop.php" class="lumak-about-collection"><i class="fas fa-mobile-alt"></i><span>Mobiles &amp; Phones</span></a>
-            <a href="<?php echo BASE_URL; ?>shop.php" class="lumak-about-collection"><i class="fas fa-keyboard"></i><span>Accessories</span></a>
-            <a href="<?php echo BASE_URL; ?>shop.php" class="lumak-about-collection"><i class="fas fa-network-wired"></i><span>Networking</span></a>
-            <a href="<?php echo BASE_URL; ?>shop.php" class="lumak-about-collection"><i class="fas fa-desktop"></i><span>Monitors &amp; Displays</span></a>
-            <a href="<?php echo BASE_URL; ?>shop.php" class="lumak-about-collection"><i class="fas fa-headphones"></i><span>Audio &amp; Peripherals</span></a>
-            <a href="<?php echo BASE_URL; ?>shop.php" class="lumak-about-collection"><i class="fas fa-star"></i><span>Best Sellers</span></a>
+            <a href="<?php echo BASE_URL; ?>shop.php?category=electrical-items" class="lumak-about-collection"><i class="fas fa-bolt"></i><span>Electrical Items</span></a>
+            <a href="<?php echo BASE_URL; ?>shop.php?category=agriculture" class="lumak-about-collection"><i class="fas fa-seedling"></i><span>Agriculture</span></a>
+            <a href="<?php echo BASE_URL; ?>shop.php?category=irrigation-systems" class="lumak-about-collection"><i class="fas fa-tint"></i><span>Irrigation Systems</span></a>
+            <a href="<?php echo BASE_URL; ?>shop.php?category=water-supply" class="lumak-about-collection"><i class="fas fa-faucet"></i><span>Water Supply</span></a>
+            <a href="<?php echo BASE_URL; ?>shop.php?category=building-house-construction" class="lumak-about-collection"><i class="fas fa-building"></i><span>Building &amp; House</span></a>
+            <a href="<?php echo BASE_URL; ?>contact.php?topic=road-construction" class="lumak-about-collection"><i class="fas fa-road"></i><span>Road Construction (Quote)</span></a>
         </div>
 
         <!-- Contact -->
@@ -926,6 +926,10 @@ foreach (['webp', 'jpg', 'jpeg', 'png'] as $ext) {
                     <a href="tel:<?php echo preg_replace('/\s+/', '', STORE_PHONE_1); ?>"><?php echo STORE_PHONE_1; ?></a>
                     <span> / </span>
                     <a href="tel:<?php echo preg_replace('/\s+/', '', STORE_PHONE_2); ?>"><?php echo STORE_PHONE_2; ?></a>
+                    <?php if (defined('STORE_PHONE_3') && STORE_PHONE_3 !== ''): ?>
+                    <span> / </span>
+                    <a href="tel:<?php echo preg_replace('/\s+/', '', STORE_PHONE_3); ?>"><?php echo STORE_PHONE_3; ?></a>
+                    <?php endif; ?>
                 </div>
             </div>
             <div class="lumak-about-contact-item">
@@ -933,18 +937,21 @@ foreach (['webp', 'jpg', 'jpeg', 'png'] as $ext) {
                 <div>
                     <strong>Email</strong>
                     <a href="mailto:<?php echo STORE_EMAIL; ?>"><?php echo STORE_EMAIL; ?></a>
+                    <?php if (defined('STORE_EMAIL_2') && STORE_EMAIL_2 !== ''): ?>
+                    <br><a href="mailto:<?php echo STORE_EMAIL_2; ?>"><?php echo STORE_EMAIL_2; ?></a>
+                    <?php endif; ?>
                 </div>
             </div>
         </div>
 
         <!-- CTA -->
         <div class="lumak-about-cta">
-            <h3>Ready to Shop Mobiles &amp; Tech?</h3>
-            <p>Browse our tech collections or reach out. We would love to help you find the right products for your setup, office, or everyday digital needs.</p>
+            <h3>Ready to Order Supplies or Request a Project Quote?</h3>
+            <p>Browse our online categories or contact our team for road construction and bulk supply quotations.</p>
             <div class="lumak-about-cta-btns">
-                <a href="<?php echo BASE_URL; ?>shop.php" class="lumak-about-cta-btn primary"><i class="fas fa-shopping-bag"></i> Shop Tech</a>
+                <a href="<?php echo BASE_URL; ?>shop.php" class="lumak-about-cta-btn primary"><i class="fas fa-shopping-bag"></i> Shop Supplies</a>
+                <a href="<?php echo BASE_URL; ?>contact.php?topic=road-construction" class="lumak-about-cta-btn secondary"><i class="fas fa-road"></i> Road Construction Quote</a>
                 <a href="<?php echo BASE_URL; ?>contact.php" class="lumak-about-cta-btn secondary"><i class="fas fa-envelope"></i> Contact Us</a>
-                <a href="https://wa.me/<?php echo STORE_WHATSAPP; ?>" target="_blank" rel="noopener" class="lumak-about-cta-btn secondary"><i class="fab fa-whatsapp"></i> WhatsApp</a>
             </div>
         </div>
 

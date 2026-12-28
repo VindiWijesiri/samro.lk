@@ -1,14 +1,14 @@
 -- =======================================================
--- ARIGATO.LK E-Commerce Database Setup
+-- SAMRO.LK E-Commerce Database Setup
 -- Complete Database Schema with all 30 required tables
 -- Compatible with MySQL / MariaDB (phpMyAdmin)
 -- =======================================================
 
-CREATE DATABASE IF NOT EXISTS `arigato_db`
+CREATE DATABASE IF NOT EXISTS `samro_db`
   CHARACTER SET utf8mb4
   COLLATE utf8mb4_unicode_ci;
 
-USE `arigato_db`;
+USE `samro_db`;
 
 SET FOREIGN_KEY_CHECKS = 0;
 
@@ -150,7 +150,7 @@ CREATE TABLE IF NOT EXISTS `products` (
     `warranty_period` VARCHAR(20) NULL DEFAULT NULL,
     `image` VARCHAR(255) NULL,
     `images` TEXT NULL,
-    `author` VARCHAR(100) DEFAULT 'ARIGATO.LK',
+    `author` VARCHAR(100) DEFAULT 'SAMRO.LK',
     `status` ENUM('active', 'inactive') DEFAULT 'active',
     `featured` TINYINT(1) DEFAULT 0,
     `sort_order` INT DEFAULT 0,
@@ -531,24 +531,24 @@ SET FOREIGN_KEY_CHECKS = 1;
 -- =======================================================
 
 -- Default Super Admin account:
--- Email: info@arigato.lk
--- Password: Admin@123
+-- Email: info.samrogroup@gmail.com
+-- Password: Admin@123 (change immediately after first login)
 INSERT INTO `admins` (`name`, `email`, `password`, `role`) VALUES 
-('ARIGATO.LK Admin', 'info@arigato.lk', '$2y$10$aUO5yA8qs2Kxc46vLoXnLu0tdlFEg89GydWBVQEin4pZrcLUohveO', 'super_admin')
+('Hetti Arachchige Don Lalith Jayasekara', 'info.samrogroup@gmail.com', '$2y$10$aUO5yA8qs2Kxc46vLoXnLu0tdlFEg89GydWBVQEin4pZrcLUohveO', 'super_admin')
 ON DUPLICATE KEY UPDATE `password` = VALUES(`password`);
 
 -- Default Site Settings
 INSERT INTO `site_settings` (`setting_key`, `value`) VALUES 
-('store_name', 'ARIGATO.LK'),
-('store_phone', '077 899 8990 / 071 489 9899'),
-('store_email', 'info@arigato.lk'),
-('store_address', '779/3, Pannipitiya Road, Pelawatta, Battaramulla'),
-('whatsapp_number', '94778998990'),
+('store_name', 'Samro International Holding (Pvt) Ltd'),
+('store_phone', '071 279 4578 / 034 315 5222 / 076 763 0642'),
+('store_email', 'info.samrogroup@gmail.com'),
+('store_address', '192/1, Neboda Road, Mathugama'),
+('whatsapp_number', '94712794578'),
 ('low_stock_threshold', '5'),
-('low_stock_email', 'info@arigato.lk'),
-('order_notification_email', 'info@arigato.lk'),
-('delivery_fee', '250'),
-('free_delivery_threshold', '2500'),
+('low_stock_email', 'info.samrogroup@gmail.com'),
+('order_notification_email', 'info.samrogroup@gmail.com'),
+('delivery_fee', '450'),
+('free_delivery_threshold', '15000'),
 ('checkout_place_order_enabled', '1'),
 ('checkout_whatsapp_order_enabled', '1'),
 ('payment_cod_enabled', '1'),
@@ -569,27 +569,37 @@ INSERT INTO `site_settings` (`setting_key`, `value`) VALUES
 ('google_analytics_id', '')
 ON DUPLICATE KEY UPDATE `value` = VALUES(`value`);
 
--- Default Categories
-INSERT INTO `categories` (`id`, `name`, `slug`, `sort_order`, `status`) VALUES 
-(1, 'Smartphones & Tablets', 'smartphones-tablets', 1, 'active'),
-(2, 'Audio & Speakers', 'audio-speakers', 2, 'active'),
-(3, 'Accessories', 'accessories', 3, 'active'),
-(4, 'Wearables & Smartwatches', 'wearables-smartwatches', 4, 'active'),
-(5, 'Laptops & Computers', 'laptops-computers', 5, 'active'),
-(6, 'TVs & Home Entertainment', 'tvs-home-entertainment', 6, 'active')
-ON DUPLICATE KEY UPDATE `name` = VALUES(`name`);
+-- Default Categories (Road Construction is handled via dedicated service/quote inquiry section)
+INSERT INTO `categories` (`id`, `name`, `slug`, `description`, `sort_order`, `status`) VALUES 
+(1, 'Electrical Items', 'electrical-items', 'Switches, sockets, cables, circuit breakers, LED lighting, motors, and electrical supplies.', 1, 'active'),
+(2, 'Agriculture', 'agriculture', 'Agricultural tools, sprayers, seeds, fertilizers, greenhouse materials, and farm equipment.', 2, 'active'),
+(3, 'Irrigation Systems', 'irrigation-systems', 'Drip irrigation kits, sprinklers, emitters, filters, valves, and automated watering solutions.', 3, 'active'),
+(4, 'Water Supply', 'water-supply', 'Water pumps, HDPE & PVC pipes, fittings, storage tanks, and pressure control systems.', 4, 'active'),
+(5, 'Building & House Construction', 'building-house-construction', 'Building materials, house fittings, plumbing, hardware, roofing, paints, and power tools.', 5, 'active'),
+(6, 'Machinery Supplies', 'machinery-supplies', 'Industrial spare parts, bearings, belts, hydraulics, lubricants, and safety gear (PPE).', 6, 'active')
+ON DUPLICATE KEY UPDATE `name` = VALUES(`name`), `slug` = VALUES(`slug`), `description` = VALUES(`description`);
 
 -- Default Subcategories
 INSERT INTO `subcategories` (`id`, `category_id`, `name`, `slug`, `sort_order`, `status`) VALUES 
-(1, 1, 'Apple iPhones', 'apple-iphones', 1, 'active'),
-(2, 1, 'Android Phones', 'android-phones', 2, 'active'),
-(3, 1, 'iPads & Tablets', 'ipads-tablets', 3, 'active'),
-(4, 2, 'Wireless Earbuds', 'wireless-earbuds', 1, 'active'),
-(5, 2, 'Headphones', 'headphones', 2, 'active'),
-(6, 2, 'Bluetooth Speakers', 'bluetooth-speakers', 3, 'active'),
-(7, 3, 'Chargers & Adapters', 'chargers-adapters', 1, 'active'),
-(8, 3, 'Cables & Hubs', 'cables-hubs', 2, 'active'),
-(9, 3, 'Cases & Covers', 'cases-covers', 3, 'active'),
-(10, 4, 'Apple Watch', 'apple-watch', 1, 'active'),
-(11, 4, 'Fitness Trackers', 'fitness-trackers', 2, 'active')
-ON DUPLICATE KEY UPDATE `name` = VALUES(`name`);
+(1, 1, 'Wires & Cables', 'wires-cables', 1, 'active'),
+(2, 1, 'Switches & Sockets', 'switches-sockets', 2, 'active'),
+(3, 1, 'Circuit Breakers & DBs', 'circuit-breakers-dbs', 3, 'active'),
+(4, 1, 'Lighting & LEDs', 'lighting-leds', 4, 'active'),
+(5, 2, 'Sprayers & Farm Tools', 'sprayers-farm-tools', 1, 'active'),
+(6, 2, 'Seeds & Fertilizers', 'seeds-fertilizers', 2, 'active'),
+(7, 2, 'Greenhouses & Shade Nets', 'greenhouses-shade-nets', 3, 'active'),
+(8, 3, 'Drip Irrigation Kits', 'drip-irrigation-kits', 1, 'active'),
+(9, 3, 'Sprinklers & Nozzles', 'sprinklers-nozzles', 2, 'active'),
+(10, 3, 'Valves & Filters', 'valves-filters', 3, 'active'),
+(11, 4, 'Water Pumps', 'water-pumps', 1, 'active'),
+(12, 4, 'PVC & HDPE Pipes', 'pvc-hdpe-pipes', 2, 'active'),
+(13, 4, 'Water Tanks & Fittings', 'water-tanks-fittings', 3, 'active'),
+(14, 5, 'Plumbing & Sanitary', 'plumbing-sanitary', 1, 'active'),
+(15, 5, 'Hand & Power Tools', 'hand-power-tools', 2, 'active'),
+(16, 5, 'Hardware & Fasteners', 'hardware-fasteners', 3, 'active'),
+(17, 5, 'Paints & Waterproofing', 'paints-waterproofing', 4, 'active'),
+(18, 6, 'Bearings & Belts', 'bearings-belts', 1, 'active'),
+(19, 6, 'Hydraulics & Fittings', 'hydraulics-fittings', 2, 'active'),
+(20, 6, 'Lubricants & Industrial Oils', 'lubricants-industrial-oils', 3, 'active'),
+(21, 6, 'Safety Gear & PPE', 'safety-gear-ppe', 4, 'active')
+ON DUPLICATE KEY UPDATE `name` = VALUES(`name`), `slug` = VALUES(`slug`);

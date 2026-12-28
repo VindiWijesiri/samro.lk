@@ -18,7 +18,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     $settingsDAL->set('low_stock_email', trim($_POST['low_stock_email'] ?? ''));
     $settingsDAL->set('low_stock_threshold', trim($_POST['low_stock_threshold'] ?? '5'));
     $settingsDAL->set('order_notification_email', trim($_POST['order_notification_email'] ?? ''));
-    $settingsDAL->set('store_name', trim($_POST['store_name'] ?? 'ARIGATO.LK'));
+    $settingsDAL->set('store_name', trim($_POST['store_name'] ?? 'SAMRO.LK'));
     $settingsDAL->set('store_phone', trim($_POST['store_phone'] ?? ''));
     $settingsDAL->set('store_email', trim($_POST['store_email'] ?? ''));
     $settingsDAL->set('store_address', trim($_POST['store_address'] ?? ''));
@@ -53,7 +53,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 $settings = $settingsDAL->getAll();
 $lowStockEmail = $settings['low_stock_email'] ?? '';
 $lowStockThreshold = $settings['low_stock_threshold'] ?? '5';
-$storeName = $settings['store_name'] ?? 'ARIGATO.LK';
+$storeName = $settings['store_name'] ?? 'SAMRO.LK';
 $storePhone = $settings['store_phone'] ?? '';
 $storeEmail = $settings['store_email'] ?? '';
 $storeAddress = $settings['store_address'] ?? '';
@@ -124,20 +124,20 @@ $inputStyle = "width:100%; padding:11px 14px; border:1.5px solid #e4e8f0; border
                             </div>
                             <div class="form-group" style="margin-bottom:16px;">
                                 <label style="display:block; font-size:12px; font-weight:600; color:#333; margin-bottom:6px;">Store Phone</label>
-                                <input type="text" name="store_phone" value="<?php echo htmlspecialchars($storePhone); ?>" placeholder="077 899 8990" style="width:100%; padding:11px 14px; border:1.5px solid #e4e8f0; border-radius:10px; font-family:'Poppins',sans-serif; font-size:13px; outline:none;">
+                                <input type="text" name="store_phone" value="<?php echo htmlspecialchars($storePhone); ?>" placeholder="071 279 4578" style="width:100%; padding:11px 14px; border:1.5px solid #e4e8f0; border-radius:10px; font-family:'Poppins',sans-serif; font-size:13px; outline:none;">
                             </div>
                             <div class="form-group" style="margin-bottom:16px;">
                                 <label style="display:block; font-size:12px; font-weight:600; color:#333; margin-bottom:6px;">Store Email</label>
-                                <input type="email" name="store_email" value="<?php echo htmlspecialchars($storeEmail); ?>" placeholder="info@arigato.lk" style="width:100%; padding:11px 14px; border:1.5px solid #e4e8f0; border-radius:10px; font-family:'Poppins',sans-serif; font-size:13px; outline:none;">
+                                <input type="email" name="store_email" value="<?php echo htmlspecialchars($storeEmail); ?>" placeholder="info.samrogroup@gmail.com" style="width:100%; padding:11px 14px; border:1.5px solid #e4e8f0; border-radius:10px; font-family:'Poppins',sans-serif; font-size:13px; outline:none;">
                             </div>
                             <div class="form-group" style="margin-bottom:16px;">
                                 <label style="display:block; font-size:12px; font-weight:600; color:#333; margin-bottom:6px;">WhatsApp Number</label>
-                                <input type="text" name="whatsapp_number" value="<?php echo htmlspecialchars($whatsappNumber); ?>" placeholder="+94778998990" style="width:100%; padding:11px 14px; border:1.5px solid #e4e8f0; border-radius:10px; font-family:'Poppins',sans-serif; font-size:13px; outline:none;">
+                                <input type="text" name="whatsapp_number" value="<?php echo htmlspecialchars($whatsappNumber); ?>" placeholder="+94712794578" style="width:100%; padding:11px 14px; border:1.5px solid #e4e8f0; border-radius:10px; font-family:'Poppins',sans-serif; font-size:13px; outline:none;">
                             </div>
                         </div>
                         <div class="form-group" style="margin-bottom:0;">
                             <label style="display:block; font-size:12px; font-weight:600; color:#333; margin-bottom:6px;">Store Address</label>
-                            <input type="text" name="store_address" value="<?php echo htmlspecialchars($storeAddress); ?>" placeholder="779/3, Pannipitiya Road, Pelawatta, Battaramulla" style="width:100%; padding:11px 14px; border:1.5px solid #e4e8f0; border-radius:10px; font-family:'Poppins',sans-serif; font-size:13px; outline:none;">
+                            <input type="text" name="store_address" value="<?php echo htmlspecialchars($storeAddress); ?>" placeholder="192/1, Neboda Road, Mathugama" style="width:100%; padding:11px 14px; border:1.5px solid #e4e8f0; border-radius:10px; font-family:'Poppins',sans-serif; font-size:13px; outline:none;">
                         </div>
                     </div>
 
@@ -203,7 +203,7 @@ $inputStyle = "width:100%; padding:11px 14px; border:1.5px solid #e4e8f0; border
                                 </div>
                                 <div class="form-group">
                                     <label style="display:block; font-size:12px; font-weight:600; color:#333; margin-bottom:6px;">Sender ID</label>
-                                    <input type="text" name="sms_sender_id" value="<?php echo htmlspecialchars($smsSenderId); ?>" placeholder="e.g. ARIGATO" style="<?php echo $inputStyle; ?>">
+                                    <input type="text" name="sms_sender_id" value="<?php echo htmlspecialchars($smsSenderId); ?>" placeholder="e.g. SAMRO" style="<?php echo $inputStyle; ?>">
                                     <p style="font-size:11px; color:#6b7099; margin-top:4px;">Approved sender ID from <a href="https://www.notify.lk/" target="_blank" rel="noopener">Notify.lk</a> (case sensitive)</p>
                                 </div>
                             </div>
@@ -284,7 +284,7 @@ $inputStyle = "width:100%; padding:11px 14px; border:1.5px solid #e4e8f0; border
                 </form>
 
                 <div class="admin-footer" style="margin-top:40px;">
-                    <p>&copy; 2026 ARIGATO.LK. All rights reserved.</p>
+                    <p>&copy; 2026 SAMRO.LK. All rights reserved.</p>
                 </div>
             </div>
         </main>

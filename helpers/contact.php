@@ -13,7 +13,7 @@ function ezymart_contact_generate_reference(): string
 
 function ezymart_contact_admin_email(): string
 {
-    return defined('STORE_EMAIL') ? STORE_EMAIL : 'info@arigato.lk';
+    return defined('STORE_EMAIL') ? STORE_EMAIL : 'info.samrogroup@gmail.com';
 }
 
 function ezymart_contact_email_admin_template(array $data): string
@@ -31,7 +31,7 @@ function ezymart_contact_email_admin_template(array $data): string
         $rows[] = ['Email', $data['email']];
     }
 
-    $content = '<h2 style="margin:0 0 12px;font-size:22px;color:#D4A017;">New Customer Enquiry</h2>'
+    $content = '<h2 style="margin:0 0 12px;font-size:22px;color:#1B5E20;">New Customer Enquiry</h2>'
         . '<p style="margin:0 0 16px;font-size:14px;line-height:1.7;color:#555;">A new message was submitted through the contact form on '
         . htmlspecialchars(lumak_email_brand_name()) . '.</p>'
         . lumak_email_info_box($rows)
@@ -48,7 +48,7 @@ function ezymart_contact_email_customer_template(array $data): string
     $name = htmlspecialchars($data['full_name']);
     $ref = htmlspecialchars($data['reference_no']);
 
-    $content = '<h2 style="margin:0 0 12px;font-size:22px;color:#D4A017;text-align:center;">We Received Your Message</h2>'
+    $content = '<h2 style="margin:0 0 12px;font-size:22px;color:#1B5E20;text-align:center;">We Received Your Message</h2>'
         . '<p style="margin:0 0 14px;font-size:14px;line-height:1.7;color:#555;text-align:center;">Hi <strong>' . $name . '</strong>, thank you for contacting '
         . htmlspecialchars(lumak_email_brand_name()) . '. Your enquiry has been logged successfully.</p>'
         . '<table width="100%" cellpadding="0" cellspacing="0" role="presentation" style="margin:20px 0;">'
@@ -70,7 +70,7 @@ function ezymart_contact_email_customer_template(array $data): string
 
 function ezymart_contact_sms_customer_message(string $referenceNo): string
 {
-    $brand = defined('SITE_NAME') ? SITE_NAME : 'ARIGATO.LK';
+    $brand = defined('SITE_NAME') ? SITE_NAME : 'SAMRO.LK';
     return ezymart_sms_truncate(
         'Thank you for contacting ' . $brand . '. Your reference is ' . $referenceNo . '. We will respond within 1-3 working days.',
         621
@@ -142,7 +142,7 @@ function ezymart_contact_dispatch_by_reference(string $referenceNo): bool
     $dal = new ContactMessageDAL();
     $payload = $dal->getByReferenceNo($referenceNo);
     if (!$payload) {
-        error_log('ARIGATO contact notify: message not found for ' . $referenceNo);
+        error_log('SAMRO contact notify: message not found for ' . $referenceNo);
         return false;
     }
 

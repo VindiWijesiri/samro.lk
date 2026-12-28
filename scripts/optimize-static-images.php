@@ -1,10 +1,10 @@
 <?php
 /**
- * Batch static + upload image optimizer for ARIGATO.LK.
+ * Batch static + upload image optimizer for SAMRO.LK.
  * Creates WebP sidecars and optionally resizes large originals.
  *
  * Run: php scripts/optimize-static-images.php
- * Or visit once locally: /Arigato_Ecommerce/scripts/optimize-static-images.php?key=optimize
+ * Or visit once locally: /samro.lk/scripts/optimize-static-images.php?key=optimize
  */
 declare(strict_types=1);
 
@@ -94,5 +94,5 @@ foreach ($iterator as $file) {
     $count++;
 }
 
-echo "ARIGATO.LK image optimization complete ($count files, $skipped logos/favicons skipped)\n\n";
+echo "SAMRO.LK image optimization complete ($count files, $skipped logos/favicons skipped)\n\n";
 echo implode("\n", $results) . "\n";

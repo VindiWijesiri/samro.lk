@@ -1,6 +1,6 @@
 <?php
 /**
- * ARIGATO.LK — back-in-stock notification helpers.
+ * SAMRO.LK — back-in-stock notification helpers.
  */
 
 require_once __DIR__ . '/email.php';
@@ -41,7 +41,7 @@ function ezymart_restock_product_url(array $product): string
 function ezymart_restock_sms_message(string $productName, string $productUrl, ?string $variationLabel = null): string
 {
     $settings = ezymart_sms_settings();
-    $store = $settings['store_name'] !== '' ? $settings['store_name'] : 'ARIGATO.LK';
+    $store = $settings['store_name'] !== '' ? $settings['store_name'] : 'SAMRO.LK';
 
     $item = $productName;
     if ($variationLabel) {
@@ -103,7 +103,7 @@ function ezymart_send_restock_notifications(int $productId, ?string $variationKe
                     try {
                         ezymart_sms_send($normalized, $smsMessage, 'restock_alert');
                     } catch (Throwable $e) {
-                        error_log('ARIGATO restock SMS error: ' . $e->getMessage());
+                        error_log('SAMRO restock SMS error: ' . $e->getMessage());
                     }
                 }
             }
@@ -115,7 +115,7 @@ function ezymart_send_restock_notifications(int $productId, ?string $variationKe
 
         $notifyDAL->markNotified($notifiedIds);
     } catch (Throwable $e) {
-        error_log('ARIGATO restock notify error: ' . $e->getMessage());
+        error_log('SAMRO restock notify error: ' . $e->getMessage());
     }
 }
 
